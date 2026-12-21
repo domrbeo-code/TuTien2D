@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tàng Kinh Các — Thư Viện Tu Tiên &amp; Tiên Hiệp</title>
+
+  <!-- Google Fonts: Classical Vietnamese-friendly Serif & Ornate Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              950: '#080B0F',
+              900: '#0D1117',
+              850: '#121720',
+              800: '#161B22',
+              700: '#21262D',
+            },
+            gold: {
+              300: '#F5E096',
+              400: '#E5C358',
+              500: '#D4AF37',
+              600: '#B59024',
+              700: '#8A6B16',
+            },
+            jade: {
+              500: '#2E8B6E',
+              600: '#236B54',
+            },
+            crimson: {
+              600: '#9B2226',
+              700: '#78191C',
+            },
+            parchment: {
+              100: '#FAF5E8',
+              200: '#F4ECD8',
+              300: '#E6D8B8',
+              900: '#2C221E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', '"Noto Serif"', 'serif'],
+            cinzel: ['"Cinzel"', '"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Classical Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #30363D;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Ink Wash & Gold Ornament Utilities */
+    body {
+      background-color: #0D1117;
+      color: #E6EDF3;
+      font-family: 'Noto Serif', Georgia, serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(46, 139, 110, 0.04) 0%, transparent 45%);
+    }
+
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .gold-border-strong {
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.08);
+    }
+    .gold-glow:hover {
+      border-color: #D4AF37;
+      box-shadow: 0 6px 24px -4px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Classical Corner Ornaments */
+    .scroll-frame {
+      position: relative;
+    }
+    .scroll-frame::before,
+    .scroll-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #D4AF37;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+    .scroll-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid #D4AF37;
+      border-left: 2px solid #D4AF37;
+      border-top-left-radius: 6px;
+    }
+    .scroll-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid #D4AF37;
+      border-right: 2px solid #D4AF37;
+      border-bottom-right-radius: 6px;
+    }
+
+    /* Seal Stamp (Ấn Triện) */
+    .imperial-seal {
+      border: 2px solid #9B2226;
+      color: #D94E4E;
+      background: rgba(155, 34, 38, 0.12);
+      box-shadow: inset 0 0 6px rgba(155, 34, 38, 0.3);
+      letter-spacing: 0.08em;
+    }
+
+    /* Reader Themes */
+    .reader-theme-dark {
+      background-color: #0D1117;
+      color: #DDD6C8;
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+    .reader-theme-parchment {
+      background-color: #F4ECD8;
+      color: #2C221E;
+      border-color: #C4A962;
+      box-shadow: inset 0 0 60px rgba(168, 134, 68, 0.18);
+    }
+    .reader-theme-light {
+      background-color: #FAF9F6;
+      color: #1F2328;
+      border-color: #D0D7DE;
+    }
+
+    .novel-paragraph {
+      text-indent: 2em;
+      margin-bottom: 1.15em;
+      text-align: justify;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
+
+  <!-- Attempt to load external ./truyen.js if present in the same directory -->
+  <script>
+    window.__TRUYEN_JS_FAILED__ = false;
+  </script>
+  <script src="./truyen.js" onerror="window.__TRUYEN_JS_FAILED__ = true;"></script>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-ink-900/95 backdrop-blur-md border-b border-gold-500/30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-500/20 to-ink-800 border border-gold-500/60 flex items-center justify-center shadow-inner group-hover:border-gold-400 transition">
+          <svg class="w-6 h-6 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wider text-gold-500 group-hover:text-gold-300 transition">
+              TÀNG KINH CÁC
+            </h1>
+            <span class="hidden sm:inline-block text-[10px] font-serif px-1.5 py-0.5 rounded imperial-seal font-semibold">
+              TIÊN HIỆP
+            </span>
+          </div>
+          <p class="text-[11px] text-gray-400 hidden sm:block tracking-wide">Vạn Cổ Trường Tồn • Nhất Niệm Thành Tiên</p>
+        </div>
+      </button>
+
+      <!-- Header Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="navigateTo('home')" id="nav-home-btn" class="px-3 py-1.5 rounded-lg text-sm font-medium text-gold-400 hover:bg-gold-500/10 border border-transparent hover:border-gold-500/30 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Kinh Các</span>
+        </button>
+
+        <button onclick="openContinueModalOrLast()" id="header-continue-btn" class="hidden px-3 py-1.5 rounded-lg text-sm font-medium bg-gold-500/15 text-gold-300 border border-gold-500/40 hover:bg-gold-500/25 transition items-center gap-1.5">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="hidden md:inline">Đọc Tiếp</span>
+        </button>
+
+        <span id="data-source-badge" class="hidden lg:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-ink-800 border border-gold-500/25 text-gray-400" title="Nguồn dữ liệu hiện tại">
+          <span class="w-2 h-2 rounded-full bg-jade-500"></span>
+          <span id="data-source-text">Bản Mẫu Tu Tiên</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Dynamic Views Injected Here -->
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-16 border-t border-gold-500/25 bg-ink-950/90 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-display text-gold-500 font-semibold tracking-wider text-base">TÀNG KINH CÁC — BÍ TỊCH TU CHÂN</p>
+        <p class="text-xs text-gray-500 mt-1">Đạo khả đạo, phi thường đạo • Lưu trữ trực tiếp trên GitHub Pages</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button onclick="openAdminTrigger()" class="group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ink-800 hover:bg-ink-700 border border-gold-500/40 hover:border-gold-500 text-gold-400 hover:text-gold-300 text-sm font-medium transition shadow-md">
+          <svg class="w-4 h-4 text-gold-500 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+          <span>Các Chủ Soạn Truyện</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PIN UNLOCK MODAL (PHÒNG LUYỆN ĐAN) ==================== -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-ink-800 gold-border-strong scroll-frame rounded-xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gold-500/15 border border-gold-500/50 flex items-center justify-center text-gold-500">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-gold-400">Cấm Chế Phòng Luyện Đan</h3>
+        <p class="text-xs text-gray-400 mt-1">Nhập mật khẩu tông môn để khai mở quyền soạn thảo</p>
+      </div>
+
+      <form onsubmit="verifyPin(event)" class="space-y-4">
+        <div>
+          <input
+            type="password"
+            id="pin-input"
+            maxlength="8"
+            inputmode="numeric"
+            placeholder="••••"
+            class="w-full text-center tracking-[0.6em] text-2xl font-bold bg-ink-900 border border-gold-500/40 focus:border-gold-500 rounded-lg py-3 px-4 text-gold-300 focus:outline-none"
+            autocomplete="off"
+          />
+          <p id="pin-error" class="text-xs text-red-400 text-center mt-2 hidden">Mật khẩu không chính xác! Cấm chế chưa thể mở.</p>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 px-4 rounded-lg bg-ink-700 hover:bg-ink-700/80 text-gray-300 text-sm font-medium transition">
+            Rời Khỏi
+          </button>
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-lg bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-ink-950 font-bold text-sm transition shadow-lg">
+            Khai Ấn
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION DIALOG MODAL (NO NATIVE CONFIRM) ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-ink-800 gold-border-strong rounded-xl max-w-md w-full p-6 shadow-2xl animate-fade-in">
+      <h3 id="confirm-title" class="font-display text-lg font-bold text-gold-400 mb-2">Xác Nhận Thao Tác</h3>
+      <p id="confirm-message" class="text-sm text-gray-300 leading-relaxed mb-6">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2 rounded-lg bg-ink-700 hover:bg-ink-700/80 text-gray-300 text-sm font-medium transition">
+          Hủy Bỏ
+        </button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-lg bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold transition">
+          Xác Nhận
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. SAMPLE XIANXIA LIBRARY DATA (FALLBACK IF ./truyen.js IS NOT PRESENT)
+     * ============================================================================
+     */
+    const SAMPLE_LIBRARY_DATA = [
+      {
+        id: "truyen-pham-nhan-van-co",
+        title: "Vạn Cổ Thái Huyền Kinh",
+        author: "Thanh Vân Đạo Nhân",
+        genres: ["Tiên Hiệp", "Phàm Nhân Lưu", "Cổ Điển"],
+        status: "Đang ra",
+        coverSeal: "THÁI HUYỀN",
+        coverColor: "from-amber-900/60 via-ink-800 to-ink-900",
+        synopsis: "Thiếu niên sơn thôn Trần Mặc tình cờ nhặt được một mảnh tàn ngọc vỡ nát dưới đáy giếng cổ. Từ một phàm nhân tư chất bình thường, hắn bước lên con đường nghịch thiên tu hành, luyện đan, chế phù, trảm yêu trừ ma, từng bước bước lên đỉnh cao Vạn Cổ Thái Huyền.",
+        chuongs: [
+          {
+            id: "ch-1",
+            title: "Chương 1: Thanh Ngưu Sơn Khởi Bước",
+            phans: [
+              {
+                id: "ph-1-1",
+                title: "Phần I: Tàn Ngọc Đáy Giếng",
+                taps: [
+                  {
+                    id: "tap-1-1-1",
+                    title: "Tập 1: Đêm Mưa Cổ Tỉnh",
+                    content: `Trời cuối thu trên dãy Thanh Ngưu Sơn sương mù dày đặc như khói bếp, lạnh thấu xương tủy. Dưới chân núi, thôn Thạch Khê chìm trong màn đêm tĩnh mịch, chỉ còn ánh đèn dầu leo lắt hắt ra từ căn nhà tranh cuối xóm.
+
+Trần Mặc ngồi bên bếp lửa, đôi tay gầy guộc chai sần khẽ mân mê mảnh ngọc bội màu xám tro vừa vớt được dưới đáy giếng cổ sau miếu Sơn Thần ban chiều. Mảnh ngọc chỉ lớn chừng hai đốt ngón tay, bề mặt sần sùi như đá cuội bình thường, duy chỉ có mặt cắt bên trong ẩn hiện những đường vân mảnh như tơ nhện, tựa hồ chữ triện thời thượng cổ.
+
+"Mặc nhi, khuya rồi sao con chưa nghỉ? Ngày mai còn phải lên vách Độc Xà hái thảo dược giao cho dược đường trấn Thanh Thủy." Giọng nói trầm ấm của lão bá Trần Sơn vang lên từ gian trong, kèm theo tiếng ho khan khe khẽ.
+
+Trần Mặc vội cất mảnh ngọc vào túi vải trước ngực, đáp lời: "Con đi ngủ ngay đây, bá phụ đừng lo."
+
+Nằm trên chiếc giường tre cọt kẹt, thiếu niên lắng nghe tiếng gió rít qua khe vách. Năm nay hắn vừa tròn mười lăm tuổi, cha mẹ mất sớm trong một trận dịch bệnh, nương tựa vào người bá phụ già yếu làm nghề hái thuốc qua ngày. Trong thế giới này, nghe các bậc trưởng lão kể lại, ngoài kia có những tiên nhân cưỡi kiếm phi hành, dời non lấp bể, trường sinh bất lão. Nhưng đối với người dân Thạch Khê thôn, điều đó xa vời tựa như trăng dưới đáy nước.
+
+Nửa đêm, khi sương lạnh thấm qua mái tranh, mảnh ngọc trước ngực Trần Mặc bỗng phát ra một luồng hơi ấm dịu nhẹ. Một luồng khí tức thanh凉 (mát lạnh) men theo huyệt Đản Trung chảy thẳng lên mi tâm. Trong mơ màng, trước mắt thiếu niên hiện ra một tòa đại điện cổ kính lơ lửng giữa biển mây, trên tấm bia đá khổng lồ khắc bốn chữ lớn rực ánh vàng kim: "Thái Huyền Luyện Khí Quyết".`
+                  },
+                  {
+                    id: "tap-1-1-2",
+                    title: "Tập 2: Dẫn Khí Nhập Thể",
+                    content: `Tia nắng ban mai đầu tiên xuyên qua tầng mây mù trên đỉnh Thanh Ngưu Sơn. Trần Mặc mở bừng mắt, cảm thấy toàn thân nhẹ nhõm lạ thường, mỏi mệt tích tụ suốt mấy tháng qua dường như tan biến sạch sẽ.
+
+Hắn vội vàng sờ lên ngực. Mảnh tàn ngọc vẫn nằm yên trong túi áo, nhưng sắc xám xịt bên ngoài đã nhạt đi đôi phần, để lộ ra chất ngọc ôn nhuận như mỡ dê. Những dòng khẩu quyết tối qua không phải là giấc mộng, từng chữ từng câu vẫn khắc sâu trong thức hải của hắn rõ mồn một.
+
+"Thiên địa hữu linh, vạn vật hữu khí. Tĩnh tâm thủ nhất, dẫn linh quy đan điền..."
+
+Trần Mặc khoanh chân ngồi ngay ngắn trên giường tre, thử vận chuyển hô hấp theo pháp môn trong Thái Huyền Luyện Khí Quyết. Ban đầu, xung quanh tối đen như mực, chẳng có gì khác lạ. Nhưng sau chừng một nén nhang, khi tâm thần hắn hoàn toàn lắng xuống, trong bóng tối bỗng xuất hiện vô số điểm sáng li ti màu xanh lục và vàng nhạt lơ lửng trong không khí.
+
+Những điểm sáng ấy tựa như đom đóm đêm hè, theo nhịp hít thở của hắn chậm rãi chui vào lỗ chân lông, hội tụ về vùng bụng dưới. Một cảm giác ấm áp như dòng suối nhỏ chảy qua kinh mạch khiến Trần Mặc suýt nữa bật thốt lên vì kinh hỉ.
+
+Luyện Khí tầng thứ nhất — Dẫn Khí Nhập Thể! Chỉ trong một buổi sáng, hắn đã chính thức bước một chân vào cánh cửa tu tiên giới!`
+                  }
+                ]
+              },
+              {
+                id: "ph-1-2",
+                title: "Phần II: Thanh Thủy Trấn Phong Ba",
+                taps: [
+                  {
+                    id: "tap-1-2-1",
+                    title: "Tập 1: Bách Thảo Đường",
+                    content: `Rời khỏi Thạch Khê thôn, Trần Mặc cõng gùi trúc đựng đầy Hoàng Tinh và Tử Hà Thảo đi dọc con đường mòn hướng về trấn Thanh Thủy. Nhờ đã bước vào Luyện Khí tầng một, bước chân của hắn vững vàng và nhanh nhẹn hơn hẳn ngày thường, đường núi gập ghềnh hai mươi dặm mà đi chưa đầy một canh giờ đã tới nơi.
+
+Trấn Thanh Thủy nằm bên bờ sông Bích Thủy, tuy chỉ là một thị trấn nhỏ dưới chân dãy Thanh Ngưu nhưng lại là nơi giao thương sầm uất giữa phàm nhân và các đệ tử ngoại môn của Thanh Vân Môn.
+
+Bách Thảo Đường nằm ở góc phố phía đông, biển hiệu gỗ lim sơn son thếp vàng uy nghi. Vừa bước qua ngưỡng cửa, mùi thơm ngào ngạt của các loại linh thảo phơi khô đã xộc vào mũi. Chưởng quỹ Tôn Lão Tam đang ngồi sau quầy tính sổ, thấy Trần Mặc bước vào liền nheo mắt cười:
+
+"Tiểu tử nhà họ Trần tới rồi đấy à? Lần này hái được bao nhiêu cây Hoàng Tinh đủ năm tuổi?"
+
+Trần Mặc đặt gùi xuống, lấy ra ba gốc Hoàng Tinh rễ chùm to bằng cổ tay. Tôn chưởng quỹ vừa cầm lên xem đã khẽ biến sắc, bởi linh khí tỏa ra từ ba gốc thảo dược này nồng đậm hơn hẳn thảo dược hái ở vùng ngoại vi. Lão không biết rằng, Trần Mặc đã dùng chút linh lực sơ khai của mình tìm ra chúng ở tận khe đá sâu trong rừng cấm.`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "ch-2",
+            title: "Chương 2: Nhập Môn Thanh Vân",
+            phans: [
+              {
+                id: "ph-2-1",
+                title: "Phần I: Thăng Tiên Đại Hội",
+                taps: [
+                  {
+                    id: "tap-2-1-1",
+                    title: "Tập 1: Trắc Linh Bia",
+                    content: `Mười năm một lần, Thanh Vân Môn mở sơn môn tuyển chọn đệ tử mới tại quảng trường Bạch Ngọc dưới chân núi. Từ sáng sớm, hàng vạn thiếu niên nam nữ từ khắp các châu phủ lân cận đã tụ tập đông nghịt, ai nấy đều mang theo khát vọng đổi đời, một bước lên mây.
+
+Giữa quảng trường sừng sững một khối Trắc Linh Bia cao ba trượng, toàn thân làm bằng Huyền Tinh Ngọc trong suốt. Phía trên đài cao, ba vị chấp sự mặc đạo bào xanh thẫm ngồi uy nghiêm, khí thế trầm ổn như núi cao biển rộng.
+
+Trần Mặc đứng lẫn trong đám đông, cố ý thu liễm toàn bộ linh lực về đan điền theo bí pháp ẩn tức ghi trên tàn ngọc. Hắn biết rõ đạo lý "người mang ngọc bích tất có tội", với tư chất Ngũ Hành Tạp Linh Căn vốn bị coi là phế vật trong mắt danh môn đại phái, nếu để lộ tốc độ tu luyện kinh người e rằng sẽ chuốc họa vào thân.`
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "truyen-kiem-vuc-chi-ton",
+        title: "Cửu Tiêu Kiếm Vực",
+        author: "Lăng Tiêu Kiếm Khách",
+        genres: ["Kiếm Hiệp", "Huyền Huyễn", "Hồng Hoang"],
+        status: "Hoàn thành",
+        coverSeal: "CỬU TIÊU",
+        coverColor: "from-emerald-950/70 via-ink-800 to-ink-900",
+        synopsis: "Một thanh cổ kiếm gỉ sét cắm trên đỉnh Cô Phong suốt ba ngàn năm. Khi kiếm khí thức tỉnh, cửu thiên thập địa đều phải run rẩy trước một kiếm khai thiên.",
+        chuongs: [
+          {
+            id: "kv-ch-1",
+            title: "Chương 1: Cô Phong Tàn Kiếm",
+            phans: [
+              {
+                id: "kv-ph-1",
+                title: "Phần I: Tuyết Rơi Đỉnh Kiếm Các",
+                taps: [
+                  {
+                    id: "kv-tap-1",
+                    title: "Tập 1: Người Quét Tuyết Vô Danh",
+                    content: `Tuyết trên đỉnh Cô Phong quanh năm không tan.
+
+Lâm Phong cầm cây chổi tre đã mòn vẹt, chậm rãi quét từng lớp tuyết dày phủ trên bậc đá dẫn lên Tàn Kiếm Các. Hắn làm công việc này đã tròn ba năm, từ một thiếu niên kiêu ngạo từng được xưng tụng là thiên tài đệ nhất của Lâm Gia, nay trở thành kẻ đan điền vỡ nát, bị đày lên ngọn núi hoang vu lạnh lẽo nhất tông môn.
+
+Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qua thanh thiết kiếm gỉ sét cắm trước cửa các, một tia kiếm ý sắc bén vô song lại lặng lẽ rót vào kinh mạch của hắn, rèn giũa xương cốt hắn cứng rắn như thần thiết cửu u.`
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+     * ============================================================================
+     */
+    const STORAGE_KEYS = {
+      LIBRARY_DRAFT: 'tkc_library_data_v1',
+      HISTORY: 'tkc_reading_history_v1',
+      READ_EPISODES: 'tkc_read_episodes_v1',
+      READER_PREFS: 'tkc_reader_prefs_v1',
+      GITHUB_CONFIG: 'tkc_github_config_v1',
+      ADMIN_UNLOCKED: 'tkc_admin_session_unlocked'
+    };
+
+    const APP_STATE = {
+      library: [],
+      dataSourceLabel: 'Bản Mẫu Tu Tiên',
+      view: 'home', // 'home' | 'novel' | 'reader' | 'admin'
+      selectedNovelId: null,
+      selectedChuongId: null,
+      selectedPhanId: null,
+      selectedTapId: null,
+      searchQuery: '',
+      selectedGenre: 'Tất cả',
+      expandedNodes: {}, // Accordion state for novel TOC
+      readerPrefs: {
+        theme: 'dark', // 'dark' | 'parchment' | 'light'
+        fontSize: 19,
+        lineHeight: 1.85,
+        fontFamily: 'serif' // 'serif' | 'sans'
+      },
+      // Admin workspace selection
+      admin: {
+        novelId: null,
+        chuongId: null,
+        phanId: null,
+        tapId: null,
+        activeTab: 'editor' // 'editor' | 'github'
+      }
+    };
+
+    // Convert integer to Roman Numeral (1 -> I, 2 -> II, 3 -> III...)
+    function toRomanNumeral(num) {
+      if (num < 1) return 'I';
+      const lookup = [
+        ['M', 1000], ['CM', 900], ['D', 500], ['CD', 400],
+        ['C', 100], ['XC', 90], ['L', 50], ['XL', 40],
+        ['X', 10], ['IX', 9], ['V', 5], ['IV', 4], ['I', 1]
+      ];
+      let roman = '';
+      let n = num;
+      for (const [sym, val] of lookup) {
+        while (n >= val) {
+          roman += sym;
+          n -= val;
+        }
+      }
+      return roman;
+    }
+
+    // Generate unique IDs
+    function generateId(prefix = 'id') {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
+    }
+
+    // Count Vietnamese words accurately
+    function countWords(text) {
+      if (!text || typeof text !== 'string') return 0;
+      const cleaned = text.trim().replace(/\s+/g, ' ');
+      if (!cleaned) return 0;
+      return cleaned.split(' ').length;
+    }
+
+    // Escape HTML to prevent XSS while displaying text
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize Library Data from window.THU_VIEN_TRUYEN -> LocalStorage -> Sample Data
+    function initLibraryData() {
+      const hasExternalFile = !window.__TRUYEN_JS_FAILED__ && Array.isArray(window.THU_VIEN_TRUYEN) && window.THU_VIEN_TRUYEN.length > 0;
+      const localDraftRaw = localStorage.getItem(STORAGE_KEYS.LIBRARY_DRAFT);
+
+      if (hasExternalFile) {
+        APP_STATE.library = JSON.parse(JSON.stringify(window.THU_VIEN_TRUYEN));
+        APP_STATE.dataSourceLabel = 'truyen.js (Trực Tuyến)';
+      } else if (localDraftRaw) {
+        try {
+          const parsed = JSON.parse(localDraftRaw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            APP_STATE.library = parsed;
+            APP_STATE.dataSourceLabel = 'Bản Nháp Trình Duyệt';
+          } else {
+            APP_STATE.library = JSON.parse(JSON.stringify(SAMPLE_LIBRARY_DATA));
+            APP_STATE.dataSourceLabel = 'Bản Mẫu Tu Tiên';
+          }
+        } catch (e) {
+          APP_STATE.library = JSON.parse(JSON.stringify(SAMPLE_LIBRARY_DATA));
+          APP_STATE.dataSourceLabel = 'Bản Mẫu Tu Tiên';
+        }
+      } else {
+        APP_STATE.library = JSON.parse(JSON.stringify(SAMPLE_LIBRARY_DATA));
+        APP_STATE.dataSourceLabel = 'Bản Mẫu Tu Tiên';
+      }
+
+      // Load Reader Preferences
+      try {
+        const savedPrefs = JSON.parse(localStorage.getItem(STORAGE_KEYS.READER_PREFS));
+        if (savedPrefs) {
+          APP_STATE.readerPrefs = { ...APP_STATE.readerPrefs, ...savedPrefs };
+        }
+      } catch (e) {}
+
+      // Update header badge
+      const badgeEl = document.getElementById('data-source-text');
+      if (badgeEl) badgeEl.textContent = APP_STATE.dataSourceLabel;
+      updateHeaderContinueButton();
+    }
+
+    function saveDraftToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.LIBRARY_DRAFT, JSON.stringify(APP_STATE.library));
+        APP_STATE.dataSourceLabel = 'Bản Nháp (Chưa Xuất Bản)';
+        const badgeEl = document.getElementById('data-source-text');
+        if (badgeEl) badgeEl.textContent = APP_STATE.dataSourceLabel;
+      } catch (e) {
+        showToast('Cảnh báo: Bộ nhớ trình duyệt đầy, hãy xuất bản lên GitHub ngay!', 'error');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. TOAST & CUSTOM CONFIRMATION HELPERS
+     * ============================================================================
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass =
+        type === 'success' ? 'border-jade-500 bg-ink-800 text-emerald-300' :
+        type === 'error' ? 'border-red-500 bg-ink-800 text-red-300' :
+        'border-gold-500 bg-ink-800 text-gold-300';
+
+      toast.className = `pointer-events-auto border ${borderClass} px-4 py-3 rounded-xl shadow-2xl text-sm flex items-start gap-2.5 animate-fade-in`;
+      toast.innerHTML = `
+        <span class="mt-0.5 text-base">${type === 'success' ? '✦' : type === 'error' ? '✖' : '❖'}</span>
+        <div class="flex-1 leading-snug">${escapeHtml(message)}</div>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    function showConfirmDialog(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const okBtn = document.getElementById('confirm-ok-btn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        cancelBtn.onclick = null;
+        okBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 4. READING HISTORY & NAVIGATION HELPERS
+     * ============================================================================
+     */
+    function getReadingHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function getReadEpisodesSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.READ_EPISODES)) || [];
+        return new Set(arr);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function recordReadingProgress(novelId, chuongId, phanId, tapId) {
+      try {
+        const history = getReadingHistory();
+        history[novelId] = {
+          novelId,
+          chuongId,
+          phanId,
+          tapId,
+          updatedAt: Date.now()
+        };
+        history._lastReadNovelId = novelId;
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
+
+        const readSet = getReadEpisodesSet();
+        readSet.add(tapId);
+        localStorage.setItem(STORAGE_KEYS.READ_EPISODES, JSON.stringify([...readSet]));
+        updateHeaderContinueButton();
+      } catch (e) {}
+    }
+
+    function updateHeaderContinueButton() {
+      const history = getReadingHistory();
+      const btn = document.getElementById('header-continue-btn');
+      if (!btn) return;
+      if (history._lastReadNovelId && APP_STATE.library.some(n => n.id === history._lastReadNovelId)) {
+        btn.classList.remove('hidden');
+        btn.classList.add('inline-flex');
+      } else {
+        btn.classList.add('hidden');
+        btn.classList.remove('inline-flex');
+      }
+    }
+
+    function openContinueModalOrLast() {
+      const history = getReadingHistory();
+      const lastId = history._lastReadNovelId;
+      if (lastId && history[lastId]) {
+        const item = history[lastId];
+        openEpisode(item.novelId, item.chuongId, item.phanId, item.tapId);
+      }
+    }
+
+    // Flatten all episodes in a novel for seamless Next / Prev navigation across Phần and Chương
+    function getFlattenedEpisodes(novel) {
+      const list = [];
+      if (!novel || !Array.isArray(novel.chuongs)) return list;
+      novel.chuongs.forEach((chuong, cIdx) => {
+        (chuong.phans || []).forEach((phan, pIdx) => {
+          (phan.taps || []).forEach((tap, tIdx) => {
+            list.push({
+              novelId: novel.id,
+              chuongId: chuong.id,
+              chuongTitle: chuong.title,
+              phanId: phan.id,
+              phanTitle: phan.title,
+              tapId: tap.id,
+              tapTitle: tap.title,
+              tapContent: tap.content,
+              cIdx,
+              pIdx,
+              tIdx
+            });
+          });
+        });
+      });
+      return list;
+    }
+
+    function getNovelStats(novel) {
+      let chuongCount = (novel.chuongs || []).length;
+      let phanCount = 0;
+      let tapCount = 0;
+      let totalWords = 0;
+      (novel.chuongs || []).forEach(c => {
+        phanCount += (c.phans || []).length;
+        (c.phans || []).forEach(p => {
+          tapCount += (p.taps || []).length;
+          (p.taps || []).forEach(t => {
+            totalWords += countWords(t.content);
+          });
+        });
+      });
+      return { chuongCount, phanCount, tapCount, totalWords };
+    }
+
+    function navigateTo(view, params = {}) {
+      APP_STATE.view = view;
+      if (params.novelId !== undefined) APP_STATE.selectedNovelId = params.novelId;
+      if (params.chuongId !== undefined) APP_STATE.selectedChuongId = params.chuongId;
+      if (params.phanId !== undefined) APP_STATE.selectedPhanId = params.phanId;
+      if (params.tapId !== undefined) APP_STATE.selectedTapId = params.tapId;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function openNovelDetail(novelId) {
+      const novel = APP_STATE.library.find(n => n.id === novelId);
+      if (!novel) return;
+      // Default expand first Chương and its Phầns for easy browsing
+      if (novel.chuongs && novel.chuongs.length > 0) {
+        APP_STATE.expandedNodes[novel.chuongs[0].id] = true;
+        if (novel.chuongs[0].phans) {
+          novel.chuongs[0].phans.forEach(p => {
+            APP_STATE.expandedNodes[p.id] = true;
+          });
+        }
+      }
+      navigateTo('novel', { novelId });
+    }
+
+    function openEpisode(novelId, chuongId, phanId, tapId) {
+      recordReadingProgress(novelId, chuongId, phanId, tapId);
+      navigateTo('reader', { novelId, chuongId, phanId, tapId });
+    }
+
+    /**
+     * ============================================================================
+     * 5. VIEW 1: HOME / TÀNG KINH CÁC LIBRARY
+     * ============================================================================
+     */
+    function renderHomeView() {
+      const allGenres = new Set(['Tất cả']);
+      APP_STATE.library.forEach(novel => {
+        (novel.genres || []).forEach(g => allGenres.add(g));
+      });
+
+      const query = APP_STATE.searchQuery.trim().toLowerCase();
+      const filteredNovels = APP_STATE.library.filter(novel => {
+        const matchGenre = APP_STATE.selectedGenre === 'Tất cả' || (novel.genres || []).includes(APP_STATE.selectedGenre);
+        const matchQuery = !query ||
+          novel.title.toLowerCase().includes(query) ||
+          (novel.author || '').toLowerCase().includes(query) ||
+          (novel.synopsis || '').toLowerCase().includes(query);
+        return matchGenre && matchQuery;
+      });
+
+      // Check reading history for "Tiếp Tục Tu Luyện" banner
+      const history = getReadingHistory();
+      const historyCards = Object.values(history)
+        .filter(item => item && typeof item === 'object' && item.novelId)
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+        .map(item => {
+          const novel = APP_STATE.library.find(n => n.id === item.novelId);
+          if (!novel) return null;
+          const flat = getFlattenedEpisodes(novel);
+          const ep = flat.find(e => e.tapId === item.tapId) || flat[0];
+          if (!ep) return null;
+          return { novel, ep };
+        })
+        .filter(Boolean);
+
+      return `
+        <div class="space-y-8 animate-fade-in">
+          <!-- Hero Banner -->
+          <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 gold-border scroll-frame p-6 sm:p-10">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-medium mb-4">
+                <span>❖</span>
+                <span>Tàng Kinh Các • Khai Quyển Ngộ Đạo</span>
+              </div>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-gold-400 leading-tight">
+                Kho Tàng Tiên Hiệp &amp; Huyền Huyễn Cổ Điển
+              </h2>
+              <p class="text-gray-300 text-sm sm:text-base mt-3 leading-relaxed">
+                Nơi lưu giữ những bộ bí tịch tu chân, kiếm đạo trường sinh và truyền thuyết vạn cổ. Chọn một bộ kinh thư bên dưới để bắt đầu hành trình nghịch thiên cải mệnh.
+              </p>
+            </div>
+
+            <!-- Search & Genre Filter Bar -->
+            <div class="mt-7 pt-6 border-t border-gold-500/20 space-y-4">
+              <div class="relative max-w-xl">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gold-500/70">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </span>
+                <input
+                  type="text"
+                  id="search-novel-input"
+                  value="${escapeHtml(APP_STATE.searchQuery)}"
+                  oninput="handleSearchInput(this.value)"
+                  placeholder="Tìm kiếm tên truyện, tác giả hoặc nội dung..."
+                  class="w-full pl-11 pr-10 py-2.5 bg-ink-950/80 border border-gold-500/35 focus:border-gold-500 rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none transition"
+                />
+                ${APP_STATE.searchQuery ? `
+                  <button onclick="handleSearchInput('')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gold-400">
+                    ✕
+                  </button>
+                ` : ''}
+              </div>
+
+              <!-- Genre Pills -->
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs text-gray-400 mr-1">Thể loại:</span>
+                ${[...allGenres].map(genre => {
+                  const active = APP_STATE.selectedGenre === genre;
+                  return `
+                    <button
+                      onclick="handleGenreSelect('${escapeHtml(genre)}')"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                        active
+                          ? 'bg-gold-500 text-ink-950 font-bold shadow-md shadow-gold-500/20'
+                          : 'bg-ink-800/90 text-gray-300 border border-gold-500/25 hover:border-gold-500/60 hover:text-gold-300'
+                      }">
+                      ${escapeHtml(genre)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Continue Reading Section -->
+          ${historyCards.length > 0 ? `
+            <section class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="text-gold-500">✦</span>
+                <h3 class="font-display text-lg font-bold text-gold-400">Tiếp Tục Tu Luyện</h3>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${historyCards.slice(0, 3).map(({ novel, ep }) => `
+                  <div onclick="openEpisode('${novel.id}', '${ep.chuongId}', '${ep.phanId}', '${ep.tapId}')"
+                       class="cursor-pointer group bg-ink-800/90 gold-border gold-glow rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                    <div class="min-w-0">
+                      <div class="text-xs text-gold-500/80 font-medium truncate">${escapeHtml(novel.title)}</div>
+                      <div class="text-sm font-semibold text-gray-100 group-hover:text-gold-300 truncate mt-0.5">
+                        ${escapeHtml(ep.tapTitle)}
+                      </div>
+                      <div class="text-xs text-gray-400 truncate mt-0.5">
+                        ${escapeHtml(ep.chuongTitle)} • ${escapeHtml(ep.phanTitle)}
+                      </div>
+                    </div>
+                    <span class="shrink-0 px-3 py-1.5 rounded-lg bg-gold-500/15 text-gold-400 group-hover:bg-gold-500 group-hover:text-ink-950 text-xs font-semibold transition">
+                      Đọc Tiếp →
+                    </span>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Novel Grid -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-gold-500">❖</span>
+                <h3 class="font-display text-xl font-bold text-gold-400">Danh Sách Bí Tịch (${filteredNovels.length})</h3>
+              </div>
+            </div>
+
+            ${filteredNovels.length === 0 ? `
+              <div class="bg-ink-800/70 gold-border rounded-2xl p-12 text-center">
+                <p class="text-gold-400 font-display text-lg">Không tìm thấy bí tịch phù hợp</p>
+                <p class="text-gray-400 text-sm mt-2">Hãy thử thay đổi từ khóa tìm kiếm hoặc chọn thể loại khác.</p>
+                <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-lg bg-gold-500/20 text-gold-300 border border-gold-500/40 text-sm hover:bg-gold-500/30 transition">
+                  Hiển Thị Tất Cả
+                </button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                ${filteredNovels.map(novel => {
+                  const stats = getNovelStats(novel);
+                  const gradient = novel.coverColor || 'from-amber-950/60 via-ink-800 to-ink-900';
+                  return `
+                    <article class="bg-ink-800/90 gold-border gold-glow scroll-frame rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5 transition">
+                      <!-- Classical Book Cover Spine -->
+                      <div onclick="openNovelDetail('${novel.id}')"
+                           class="cursor-pointer shrink-0 w-full sm:w-32 h-44 sm:h-48 rounded-xl bg-gradient-to-b ${gradient} border border-gold-500/50 p-3 flex flex-col justify-between relative overflow-hidden group shadow-inner">
+                        <div class="flex justify-between items-start">
+                          <span class="text-[10px] px-1.5 py-0.5 rounded imperial-seal font-bold">
+                            ${escapeHtml(novel.status || 'Đang ra')}
+                          </span>
+                          <span class="text-gold-500/40 text-xs">卷</span>
+                        </div>
+                        <div class="my-auto text-center">
+                          <div class="inline-block border-y border-gold-500/50 py-1.5 px-2">
+                            <span class="font-cinzel text-xs sm:text-sm font-bold text-gold-300 tracking-widest block">
+                              ${escapeHtml(novel.coverSeal || novel.title.substring(0, 10).toUpperCase())}
+                            </span>
+                          </div>
+                        </div>
+                        <div class="text-[10px] text-center text-gray-400 truncate">
+                          ${escapeHtml(novel.author || 'Vô Danh')}
+                        </div>
+                      </div>
+
+                      <!-- Novel Info -->
+                      <div class="flex-1 flex flex-col justify-between min-w-0">
+                        <div>
+                          <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                            ${(novel.genres || []).map(g => `
+                              <span class="text-[11px] px-2 py-0.5 rounded bg-gold-500/10 text-gold-400 border border-gold-500/25">
+                                ${escapeHtml(g)}
+                              </span>
+                            `).join('')}
+                          </div>
+
+                          <h4 onclick="openNovelDetail('${novel.id}')"
+                              class="cursor-pointer font-display text-xl font-bold text-gray-100 hover:text-gold-400 transition line-clamp-1">
+                            ${escapeHtml(novel.title)}
+                          </h4>
+
+                          <p class="text-xs text-gray-400 mt-1">
+                            Tác giả: <span class="text-gold-300/90 font-medium">${escapeHtml(novel.author || 'Ẩn Danh Đạo Nhân')}</span>
+                          </p>
+
+                          <p class="text-sm text-gray-300/90 mt-3 line-clamp-3 leading-relaxed">
+                            ${escapeHtml(novel.synopsis || 'Chưa có lời giới thiệu cho bộ kinh thư này.')}
+                          </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between gap-2">
+                          <div class="text-xs text-gray-400">
+                            <span class="text-gold-400 font-semibold">${stats.chuongCount}</span> Chương •
+                            <span class="text-gold-400 font-semibold">${stats.tapCount}</span> Tập
+                          </div>
+
+                          <button onclick="openNovelDetail('${novel.id}')"
+                                  class="px-4 py-2 rounded-lg bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-ink-950 font-bold text-xs sm:text-sm transition shadow-md">
+                            Khai Quyển
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    function handleSearchInput(val) {
+      APP_STATE.searchQuery = val;
+      renderApp();
+      const input = document.getElementById('search-novel-input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function handleGenreSelect(genre) {
+      APP_STATE.selectedGenre = genre;
+      renderApp();
+    }
+
+    function resetFilters() {
+      APP_STATE.searchQuery = '';
+      APP_STATE.selectedGenre = 'Tất cả';
+      renderApp();
+    }
+
+    /**
+     * ============================================================================
+     * 6. VIEW 2: NOVEL DETAIL & 3-TIER ACCORDION TOC
+     * ============================================================================
+     */
+    function renderNovelDetailView() {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.selectedNovelId);
+      if (!novel) {
+        navigateTo('home');
+        return '';
+      }
+
+      const stats = getNovelStats(novel);
+      const flatEpisodes = getFlattenedEpisodes(novel);
+      const firstEp = flatEpisodes[0];
+      const history = getReadingHistory()[novel.id];
+      const resumeEp = history ? flatEpisodes.find(e => e.tapId === history.tapId) : null;
+      const readSet = getReadEpisodesSet();
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Breadcrumb -->
+          <nav class="flex items-center flex-wrap gap-2 text-xs sm:text-sm text-gray-400 bg-ink-800/70 px-4 py-2.5 rounded-xl border border-gold-500/20">
+            <button onclick="navigateTo('home')" class="hover:text-gold-400 transition">Tàng Kinh Các</button>
+            <span class="text-gold-500/50">❯</span>
+            <span class="text-gold-400 font-semibold truncate">${escapeHtml(novel.title)}</span>
+          </nav>
+
+          <!-- Novel Header Card -->
+          <section class="bg-ink-800/95 gold-border scroll-frame rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row gap-6 sm:gap-8">
+              <!-- Classical Cover -->
+              <div class="shrink-0 w-36 sm:w-44 h-52 sm:h-60 mx-auto md:mx-0 rounded-xl bg-gradient-to-b ${novel.coverColor || 'from-amber-950/60 via-ink-800 to-ink-900'} border-2 border-gold-500/60 p-4 flex flex-col justify-between shadow-xl">
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] px-2 py-0.5 rounded imperial-seal font-bold">${escapeHtml(novel.status || 'Đang ra')}</span>
+                  <span class="text-gold-500/50 text-sm">秘</span>
+                </div>
+                <div class="my-auto text-center border-y border-gold-500/50 py-2.5">
+                  <span class="font-cinzel text-sm sm:text-base font-bold text-gold-300 tracking-widest">
+                    ${escapeHtml(novel.coverSeal || novel.title.substring(0, 12).toUpperCase())}
+                  </span>
+                </div>
+                <div class="text-xs text-center text-gray-400 truncate">${escapeHtml(novel.author || 'Vô Danh')}</div>
+              </div>
+
+              <!-- Details -->
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    ${(novel.genres || []).map(g => `
+                      <span class="text-xs px-2.5 py-0.5 rounded-md bg-gold-500/10 text-gold-400 border border-gold-500/30">
+                        ${escapeHtml(g)}
+                      </span>
+                    `).join('')}
+                  </div>
+
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-gold-400">
+                    ${escapeHtml(novel.title)}
+                  </h2>
+
+                  <div class="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-gray-400 mt-2">
+                    <span>Tác giả: <strong class="text-gray-200">${escapeHtml(novel.author || 'Ẩn Danh')}</strong></span>
+                    <span>Quy mô: <strong class="text-gold-400">${stats.chuongCount}</strong> Chương / <strong class="text-gold-400">${stats.phanCount}</strong> Phần / <strong class="text-gold-400">${stats.tapCount}</strong> Tập</span>
+                    <span>Tổng số chữ: <strong class="text-gray-200">${stats.totalWords.toLocaleString('vi-VN')}</strong> chữ</span>
+                  </div>
+
+                  <div class="mt-4 p-4 rounded-xl bg-ink-900/80 border border-gold-500/15 text-sm text-gray-300 leading-relaxed">
+                    ${escapeHtml(novel.synopsis || 'Chưa có văn án giới thiệu.')}
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                  ${firstEp ? `
+                    <button onclick="openEpisode('${novel.id}', '${firstEp.chuongId}', '${firstEp.phanId}', '${firstEp.tapId}')"
+                            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-ink-950 font-bold text-sm transition shadow-lg">
+                      ✦ Đọc Từ Đầu
+                    </button>
+                  ` : `
+                    <span class="text-xs text-gray-500 italic">Bộ truyện này chưa có tập nào được đăng tải.</span>
+                  `}
+
+                  ${resumeEp ? `
+                    <button onclick="openEpisode('${novel.id}', '${resumeEp.chuongId}', '${resumeEp.phanId}', '${resumeEp.tapId}')"
+                            class="px-5 py-2.5 rounded-xl bg-jade-600/30 hover:bg-jade-600/45 text-emerald-300 border border-jade-500/50 font-semibold text-sm transition">
+                      ↻ Đọc Tiếp (${escapeHtml(resumeEp.tapTitle)})
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Hierarchical Accordion Table of Contents -->
+          <section class="bg-ink-800/90 gold-border rounded-2xl p-5 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gold-500/25">
+              <div class="flex items-center gap-2">
+                <span class="text-gold-500 text-lg">❖</span>
+                <h3 class="font-display text-xl font-bold text-gold-400">Mục Lục Kinh Thư</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleAllAccordion('${novel.id}', true)" class="px-3 py-1.5 rounded-lg bg-ink-900 hover:bg-ink-700 text-xs text-gold-300 border border-gold-500/30 transition">
+                  Mở Tất Cả
+                </button>
+                <button onclick="toggleAllAccordion('${novel.id}', false)" class="px-3 py-1.5 rounded-lg bg-ink-900 hover:bg-ink-700 text-xs text-gray-300 border border-gold-500/20 transition">
+                  Thu Gọn
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-4">
+              ${(novel.chuongs || []).length === 0 ? `
+                <p class="text-center text-gray-500 py-8 text-sm">Chưa có Chương nào trong bộ truyện này.</p>
+              ` : (novel.chuongs || []).map(chuong => {
+                const isChuongOpen = !!APP_STATE.expandedNodes[chuong.id];
+                return `
+                  <div class="rounded-xl bg-ink-900/90 border border-gold-500/30 overflow-hidden">
+                    <!-- Tier 1: Chương Header -->
+                    <button onclick="toggleAccordionNode('${chuong.id}')"
+                            class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left bg-gradient-to-r from-gold-500/10 to-transparent hover:from-gold-500/15 transition">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-gold-500 text-xs transition-transform duration-200 ${isChuongOpen ? 'rotate-90' : ''}">▶</span>
+                        <span class="font-display font-bold text-base sm:text-lg text-gold-400 truncate">
+                          ${escapeHtml(chuong.title)}
+                        </span>
+                      </div>
+                      <span class="shrink-0 text-xs text-gray-400 bg-ink-800 px-2.5 py-1 rounded-md border border-gold-500/20">
+                        ${(chuong.phans || []).length} Phần
+                      </span>
+                    </button>
+
+                    <!-- Tier 2: Phần List -->
+                    ${isChuongOpen ? `
+                      <div class="p-3 sm:p-4 space-y-3 border-t border-gold-500/15">
+                        ${(chuong.phans || []).length === 0 ? `
+                          <p class="text-xs text-gray-500 italic px-3 py-2">Chưa có Phần nào trong chương này.</p>
+                        ` : (chuong.phans || []).map(phan => {
+                          const isPhanOpen = !!APP_STATE.expandedNodes[phan.id];
+                          return `
+                            <div class="rounded-lg bg-ink-800/80 border border-gold-500/20 overflow-hidden">
+                              <button onclick="toggleAccordionNode('${phan.id}')"
+                                      class="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-ink-700/50 transition">
+                                <div class="flex items-center gap-2 min-w-0">
+                                  <span class="text-gold-400/80 text-xs transition-transform ${isPhanOpen ? 'rotate-90' : ''}">▸</span>
+                                  <span class="font-semibold text-sm sm:text-base text-gold-300/95 truncate">
+                                    ${escapeHtml(phan.title)}
+                                  </span>
+                                </div>
+                                <span class="shrink-0 text-xs text-gray-400">
+                                  ${(phan.taps || []).length} Tập
+                                </span>
+                              </button>
+
+                              <!-- Tier 3: Tập Grid -->
+                              ${isPhanOpen ? `
+                                <div class="p-3 border-t border-gold-500/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 bg-ink-950/40">
+                                  ${(phan.taps || []).length === 0 ? `
+                                    <p class="text-xs text-gray-500 italic col-span-full px-2">Chưa có Tập nào.</p>
+                                  ` : (phan.taps || []).map(tap => {
+                                    const isRead = readSet.has(tap.id);
+                                    const isCurrent = history && history.tapId === tap.id;
+                                    const words = countWords(tap.content);
+                                    return `
+                                      <button onclick="openEpisode('${novel.id}', '${chuong.id}', '${phan.id}', '${tap.id}')"
+                                              class="group p-3 rounded-lg text-left border transition flex items-center justify-between gap-2 ${
+                                                isCurrent
+                                                  ? 'bg-gold-500/20 border-gold-500 text-gold-300'
+                                                  : isRead
+                                                    ? 'bg-ink-900/60 border-gold-500/15 text-gray-400 hover:border-gold-500/40 hover:text-gray-200'
+                                                    : 'bg-ink-800 border-gold-500/25 text-gray-200 hover:border-gold-500 hover:text-gold-300'
+                                              }">
+                                        <div class="min-w-0">
+                                          <div class="text-sm font-medium truncate">${escapeHtml(tap.title)}</div>
+                                          <div class="text-[11px] text-gray-500 mt-0.5">${words.toLocaleString('vi-VN')} chữ</div>
+                                        </div>
+                                        <span class="shrink-0 text-xs ${isCurrent ? 'text-gold-400 font-bold' : isRead ? 'text-jade-500' : 'text-gray-600 group-hover:text-gold-400'}">
+                                          ${isCurrent ? 'Đang đọc' : isRead ? '✓ Đã đọc' : '→'}
+                                        </span>
+                                      </button>
+                                    `;
+                                  }).join('')}
+                                </div>
+                              ` : ''}
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function toggleAccordionNode(nodeId) {
+      APP_STATE.expandedNodes[nodeId] = !APP_STATE.expandedNodes[nodeId];
+      renderApp();
+    }
+
+    function toggleAllAccordion(novelId, expand) {
+      const novel = APP_STATE.library.find(n => n.id === novelId);
+      if (!novel) return;
+      (novel.chuongs || []).forEach(c => {
+        APP_STATE.expandedNodes[c.id] = expand;
+        (c.phans || []).forEach(p => {
+          APP_STATE.expandedNodes[p.id] = expand;
+        });
+      });
+      renderApp();
+    }
+
+    /**
+     * ============================================================================
+     * 7. VIEW 3: READER VIEW ("TỊNH THẤT ĐỌC TRUYỆN")
+     * ============================================================================
+     */
+    function renderReaderView() {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.selectedNovelId);
+      if (!novel) {
+        navigateTo('home');
+        return '';
+      }
+
+      const flat = getFlattenedEpisodes(novel);
+      const currentIdx = flat.findIndex(e => e.tapId === APP_STATE.selectedTapId);
+      const current = currentIdx >= 0 ? flat[currentIdx] : flat[0];
+
+      if (!current) {
+        openNovelDetail(novel.id);
+        return '';
+      }
+
+      const prevEp = currentIdx > 0 ? flat[currentIdx - 1] : null;
+      const nextEp = currentIdx < flat.length - 1 ? flat[currentIdx + 1] : null;
+
+      const prefs = APP_STATE.readerPrefs;
+      const themeClass =
+        prefs.theme === 'parchment' ? 'reader-theme-parchment' :
+        prefs.theme === 'light' ? 'reader-theme-light' :
+        'reader-theme-dark';
+
+      const fontClass = prefs.fontFamily === 'sans' ? 'font-sans' : 'font-serif';
+
+      // Format paragraphs cleanly
+      const rawParagraphs = (current.tapContent || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
+      const formattedHtml = rawParagraphs.length > 0
+        ? rawParagraphs.map(p => `<p class="novel-paragraph">${escapeHtml(p)}</p>`).join('')
+        : `<p class="italic text-center opacity-60 py-12">Tập truyện này hiện chưa có nội dung.</p>`;
+
+      const navButtonsHtml = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button
+            ${prevEp ? `onclick="openEpisode('${novel.id}', '${prevEp.chuongId}', '${prevEp.phanId}', '${prevEp.tapId}')"` : 'disabled'}
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center justify-center gap-2 ${
+              prevEp
+                ? 'bg-ink-800 hover:bg-ink-700 text-gold-300 border-gold-500/40 hover:border-gold-500 cursor-pointer'
+                : 'bg-ink-900/50 text-gray-600 border-gray-800 cursor-not-allowed'
+            }">
+            <span>← Tập Trước</span>
+          </button>
+
+          <button onclick="openNovelDetail('${novel.id}')"
+                  class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-ink-800 hover:bg-ink-700 text-gray-200 border border-gold-500/30 transition">
+            ☰ Mục Lục
+          </button>
+
+          <button
+            ${nextEp ? `onclick="openEpisode('${novel.id}', '${nextEp.chuongId}', '${nextEp.phanId}', '${nextEp.tapId}')"` : 'disabled'}
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center justify-center gap-2 ${
+              nextEp
+                ? 'bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-ink-950 border-gold-400 font-bold cursor-pointer shadow-md'
+                : 'bg-ink-900/50 text-gray-600 border-gray-800 cursor-not-allowed'
+            }">
+            <span>Tập Sau →</span>
+          </button>
+        </div>
+      `;
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-5 animate-fade-in">
+          <!-- Breadcrumb Navigation -->
+          <nav class="flex items-center flex-wrap gap-1.5 text-xs sm:text-sm text-gray-400 bg-ink-800/80 px-4 py-3 rounded-xl border border-gold-500/25">
+            <button onclick="navigateTo('home')" class="hover:text-gold-400 transition">Tàng Kinh Các</button>
+            <span class="text-gold-500/50">❯</span>
+            <button onclick="openNovelDetail('${novel.id}')" class="hover:text-gold-400 transition font-medium text-gray-200 truncate max-w-[160px] sm:max-w-none">
+              ${escapeHtml(novel.title)}
+            </button>
+            <span class="text-gold-500/50">❯</span>
+            <button onclick="openNovelDetail('${novel.id}')" class="hover:text-gold-400 transition truncate max-w-[140px] sm:max-w-none">
+              ${escapeHtml(current.chuongTitle)}
+            </button>
+            <span class="text-gold-500/50">❯</span>
+            <button onclick="openNovelDetail('${novel.id}')" class="hover:text-gold-400 transition truncate max-w-[120px] sm:max-w-none">
+              ${escapeHtml(current.phanTitle)}
+            </button>
+            <span class="text-gold-500/50">❯</span>
+            <span class="text-gold-400 font-semibold">${escapeHtml(current.tapTitle)}</span>
+          </nav>
+
+          <!-- Reader Customization Toolbar -->
+          <div class="bg-ink-800/95 gold-border rounded-xl p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-4">
+            <!-- Theme Switcher -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-400 hidden sm:inline">Nền đọc:</span>
+              <button onclick="updateReaderPref('theme', 'dark')"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium border transition flex items-center gap-1.5 ${
+                        prefs.theme === 'dark' ? 'border-gold-500 bg-ink-900 text-gold-400' : 'border-gray-700 bg-ink-900/60 text-gray-400 hover:text-gray-200'
+                      }">
+                <span class="w-3 h-3 rounded-full bg-[#0D1117] border border-gold-500/60"></span>
+                <span>Thủy Mặc</span>
+              </button>
+
+              <button onclick="updateReaderPref('theme', 'parchment')"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium border transition flex items-center gap-1.5 ${
+                        prefs.theme === 'parchment' ? 'border-gold-500 bg-[#F4ECD8] text-[#2C221E] font-bold' : 'border-gray-700 bg-ink-900/60 text-gray-400 hover:text-gray-200'
+                      }">
+                <span class="w-3 h-3 rounded-full bg-[#F4ECD8] border border-amber-700"></span>
+                <span>Giấy Cổ</span>
+              </button>
+
+              <button onclick="updateReaderPref('theme', 'light')"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium border transition flex items-center gap-1.5 ${
+                        prefs.theme === 'light' ? 'border-gold-500 bg-white text-gray-900 font-bold' : 'border-gray-700 bg-ink-900/60 text-gray-400 hover:text-gray-200'
+                      }">
+                <span class="w-3 h-3 rounded-full bg-[#FAF9F6] border border-gray-400"></span>
+                <span>Thanh Nhã</span>
+              </button>
+            </div>
+
+            <!-- Font Size & Family Controls -->
+            <div class="flex items-center gap-2">
+              <button onclick="changeFontSize(-1)" title="Giảm cỡ chữ"
+                      class="w-8 h-8 rounded-lg bg-ink-900 hover:bg-ink-700 border border-gold-500/30 text-gold-300 text-xs font-bold transition">
+                A-
+              </button>
+              <span class="text-xs text-gray-300 w-10 text-center font-mono">${prefs.fontSize}px</span>
+              <button onclick="changeFontSize(1)" title="Tăng cỡ chữ"
+                      class="w-8 h-8 rounded-lg bg-ink-900 hover:bg-ink-700 border border-gold-500/30 text-gold-300 text-xs font-bold transition">
+                A+
+              </button>
+
+              <button onclick="updateReaderPref('fontFamily', prefs.fontFamily === 'serif' ? 'sans' : 'serif')"
+                      class="ml-1 px-2.5 h-8 rounded-lg bg-ink-900 hover:bg-ink-700 border border-gold-500/30 text-xs text-gray-300 transition">
+                ${prefs.fontFamily === 'serif' ? 'Font Cổ' : 'Font Hiện Đại'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Chapter Navigation -->
+          ${navButtonsHtml}
+
+          <!-- Main Reading Paper Canvas -->
+          <article class="${themeClass} ${fontClass} border rounded-2xl px-6 py-8 sm:px-12 sm:py-12 shadow-2xl transition-colors duration-300">
+            <header class="text-center pb-7 mb-8 border-b border-current/15">
+              <div class="text-xs uppercase tracking-widest opacity-70 mb-2">
+                ${escapeHtml(current.chuongTitle)} • ${escapeHtml(current.phanTitle)}
+              </div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold ${prefs.theme === 'dark' ? 'text-gold-400' : ''}">
+                ${escapeHtml(current.tapTitle)}
+              </h1>
+              <div class="text-xs opacity-65 mt-3">
+                Số chữ: ${countWords(current.tapContent).toLocaleString('vi-VN')} chữ • Tập ${currentIdx + 1}/${flat.length}
+              </div>
+            </header>
+
+            <div style="font-size: ${prefs.fontSize}px; line-height: ${prefs.lineHeight};">
+              ${formattedHtml}
+            </div>
+
+            <footer class="mt-12 pt-6 border-t border-current/15 text-center text-xs opacity-65">
+              — Hết ${escapeHtml(current.tapTitle)} —
+            </footer>
+          </article>
+
+          <!-- Bottom Chapter Navigation -->
+          ${navButtonsHtml}
+        </div>
+      `;
+    }
+
+    function updateReaderPref(key, value) {
+      APP_STATE.readerPrefs[key] = value;
+      localStorage.setItem(STORAGE_KEYS.READER_PREFS, JSON.stringify(APP_STATE.readerPrefs));
+      renderApp();
+    }
+
+    function changeFontSize(delta) {
+      const next = Math.min(28, Math.max(14, APP_STATE.readerPrefs.fontSize + delta));
+      updateReaderPref('fontSize', next);
+    }
+
+    /**
+     * ============================================================================
+     * 8. VIEW 4: ADMIN CMS ("PHÒNG LUYỆN ĐAN") & GITHUB REST API PUBLISHER
+     * ============================================================================
+     */
+    function openAdminTrigger() {
+      if (sessionStorage.getItem(STORAGE_KEYS.ADMIN_UNLOCKED) === 'true') {
+        enterAdminWorkspace();
+      } else {
+        const modal = document.getElementById('pin-modal');
+        const input = document.getElementById('pin-input');
+        const err = document.getElementById('pin-error');
+        err.classList.add('hidden');
+        input.value = '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => input.focus(), 80);
+      }
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      const val = document.getElementById('pin-input').value.trim();
+      if (val === '8888') {
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_UNLOCKED, 'true');
+        closePinModal();
+        showToast('Cấm chế đã giải trừ! Chào mừng Tông Chủ bước vào Phòng Luyện Đan.', 'success');
+        enterAdminWorkspace();
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-input').focus();
+      }
+    }
+
+    function enterAdminWorkspace() {
+      // Auto-select first valid novel -> chuong -> phan -> tap if not set
+      ensureValidAdminSelection();
+      navigateTo('admin');
+    }
+
+    function ensureValidAdminSelection() {
+      const adm = APP_STATE.admin;
+      let novel = APP_STATE.library.find(n => n.id === adm.novelId);
+      if (!novel && APP_STATE.library.length > 0) {
+        novel = APP_STATE.library[0];
+        adm.novelId = novel.id;
+      } else if (!novel) {
+        adm.novelId = null;
+        adm.chuongId = null;
+        adm.phanId = null;
+        adm.tapId = null;
+        return;
+      }
+
+      let chuong = (novel.chuongs || []).find(c => c.id === adm.chuongId);
+      if (!chuong && novel.chuongs && novel.chuongs.length > 0) {
+        chuong = novel.chuongs[0];
+        adm.chuongId = chuong.id;
+      } else if (!chuong) {
+        adm.chuongId = null;
+        adm.phanId = null;
+        adm.tapId = null;
+        return;
+      }
+
+      let phan = (chuong.phans || []).find(p => p.id === adm.phanId);
+      if (!phan && chuong.phans && chuong.phans.length > 0) {
+        phan = chuong.phans[0];
+        adm.phanId = phan.id;
+      } else if (!phan) {
+        adm.phanId = null;
+        adm.tapId = null;
+        return;
+      }
+
+      let tap = (phan.taps || []).find(t => t.id === adm.tapId);
+      if (!tap && phan.taps && phan.taps.length > 0) {
+        tap = phan.taps[0];
+        adm.tapId = tap.id;
+      } else if (!tap) {
+        adm.tapId = null;
+      }
+    }
+
+    function getGitHubConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.GITHUB_CONFIG)) || {
+          owner: '',
+          repo: '',
+          branch: 'main',
+          token: ''
+        };
+      } catch (e) {
+        return { owner: '', repo: '', branch: 'main', token: '' };
+      }
+    }
+
+    function saveGitHubConfigField(field, value) {
+      const cfg = getGitHubConfig();
+      cfg[field] = value.trim();
+      localStorage.setItem(STORAGE_KEYS.GITHUB_CONFIG, JSON.stringify(cfg));
+    }
+
+    function renderAdminView() {
+      ensureValidAdminSelection();
+      const adm = APP_STATE.admin;
+      const novel = APP_STATE.library.find(n => n.id === adm.novelId);
+      const chuong = novel ? (novel.chuongs || []).find(c => c.id === adm.chuongId) : null;
+      const phan = chuong ? (chuong.phans || []).find(p => p.id === adm.phanId) : null;
+      const tap = phan ? (phan.taps || []).find(t => t.id === adm.tapId) : null;
+      const ghConfig = getGitHubConfig();
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Admin Top Header -->
+          <div class="bg-ink-800 gold-border-strong scroll-frame rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded imperial-seal text-xs font-bold">PHÒNG LUYỆN ĐAN</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-gold-400">Các Chủ Soạn Truyện &amp; Xuất Bản</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">
+                Soạn thảo cấu trúc Bộ Truyện ➔ Chương ➔ Phần ➔ Tập và đẩy thẳng lên kho GitHub chỉ với một cú nhấp.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="downloadTruyenJsFile()"
+                      class="px-4 py-2.5 rounded-xl bg-ink-900 hover:bg-ink-700 text-gold-300 border border-gold-500/40 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Tải file truyen.js về máy</span>
+              </button>
+
+              <button onclick="publishToGitHub()" id="publish-github-btn"
+                      class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-ink-950 font-bold text-xs sm:text-sm transition shadow-lg flex items-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>Xuất Bản Lên GitHub</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- GitHub Status Feedback Banner (Populated dynamically on publish) -->
+          <div id="github-status-box" class="hidden rounded-xl p-4 border text-sm"></div>
+
+          <!-- GitHub Configuration Accordion / Card -->
+          <section class="bg-ink-800/90 gold-border rounded-2xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="text-gold-500">⚙</span>
+                <h3 class="font-display text-base font-bold text-gold-400">Cấu Hình Kho Lưu Trữ GitHub (Tự Động Lưu Vào Trình Duyệt)</h3>
+              </div>
+              <span class="text-xs text-gray-400">Đích xuất bản: <code class="text-gold-300 bg-ink-900 px-1.5 py-0.5 rounded">truyen.js</code></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">GitHub Username (Owner) *</label>
+                <input type="text"
+                       value="${escapeHtml(ghConfig.owner)}"
+                       oninput="saveGitHubConfigField('owner', this.value)"
+                       placeholder="vd: daonhan-tienhiep"
+                       class="w-full px-3 py-2 rounded-lg bg-ink-900 border border-gold-500/30 focus:border-gold-500 text-sm text-gray-100 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Tên Repository *</label>
+                <input type="text"
+                       value="${escapeHtml(ghConfig.repo)}"
+                       oninput="saveGitHubConfigField('repo', this.value)"
+                       placeholder="vd: tang-kinh-cac"
+                       class="w-full px-3 py-2 rounded-lg bg-ink-900 border border-gold-500/30 focus:border-gold-500 text-sm text-gray-100 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Nhánh (Branch)</label>
+                <input type="text"
+                       value="${escapeHtml(ghConfig.branch || 'main')}"
+                       oninput="saveGitHubConfigField('branch', this.value)"
+                       placeholder="main"
+                       class="w-full px-3 py-2 rounded-lg bg-ink-900 border border-gold-500/30 focus:border-gold-500 text-sm text-gray-100 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Personal Access Token (Classic) *</label>
+                <div class="relative">
+                  <input type="password"
+                         id="gh-token-input"
+                         value="${escapeHtml(ghConfig.token)}"
+                         oninput="saveGitHubConfigField('token', this.value)"
+                         placeholder="ghp_xxxxxxxxxxxx"
+                         class="w-full pl-3 pr-10 py-2 rounded-lg bg-ink-900 border border-gold-500/30 focus:border-gold-500 text-sm text-gray-100 focus:outline-none" />
+                  <button type="button" onclick="toggleTokenVisibility()"
+                          class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-gray-400 hover:text-gold-400 text-xs">
+                    👁
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main CMS Grid: Left Hierarchy Navigator & Right Editor -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- LEFT COLUMN (4 cols): Novel & Hierarchy Manager -->
+            <div class="lg:col-span-4 space-y-5">
+              <!-- Step 1: Bộ Truyện Selector & CRUD -->
+              <div class="bg-ink-800/90 gold-border rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-base font-bold text-gold-400">1. Bộ Truyện (${APP_STATE.library.length})</h3>
+                  <button onclick="adminCreateNovel()" class="px-2.5 py-1 rounded-lg bg-gold-500 hover:bg-gold-400 text-ink-950 font-bold text-xs transition">
+                    + Thêm Bộ Mới
+                  </button>
+                </div>
+
+                <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                  ${APP_STATE.library.map(n => {
+                    const active = n.id === adm.novelId;
+                    return `
+                      <div onclick="adminSelectNovel('${n.id}')"
+                           class="cursor-pointer px-3 py-2 rounded-lg border text-sm flex items-center justify-between gap-2 transition ${
+                             active
+                               ? 'bg-gold-500/20 border-gold-500 text-gold-300 font-semibold'
+                               : 'bg-ink-900/70 border-gold-500/20 text-gray-300 hover:border-gold-500/50'
+                           }">
+                        <span class="truncate">${escapeHtml(n.title)}</span>
+                        <span class="text-[11px] text-gray-400 shrink-0">${(n.chuongs || []).length} ch</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${novel ? `
+                  <div class="pt-3 border-t border-gold-500/20 space-y-2.5">
+                    <div>
+                      <label class="block text-[11px] text-gray-400 mb-0.5">Tên Bộ Truyện</label>
+                      <input type="text" value="${escapeHtml(novel.title)}"
+                             oninput="adminUpdateNovelField('title', this.value)"
+                             class="w-full px-2.5 py-1.5 rounded-lg bg-ink-900 border border-gold-500/30 text-sm text-gray-100 focus:border-gold-500 focus:outline-none" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[11px] text-gray-400 mb-0.5">Tác Giả</label>
+                        <input type="text" value="${escapeHtml(novel.author || '')}"
+                               oninput="adminUpdateNovelField('author', this.value)"
+                               class="w-full px-2.5 py-1.5 rounded-lg bg-ink-900 border border-gold-500/30 text-xs text-gray-100 focus:border-gold-500 focus:outline-none" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] text-gray-400 mb-0.5">Trạng Thái</label>
+                        <select onchange="adminUpdateNovelField('status', this.value)"
+                                class="w-full px-2.5 py-1.5 rounded-lg bg-ink-900 border border-gold-500/30 text-xs text-gray-100 focus:border-gold-500 focus:outline-none">
+                          <option value="Đang ra" ${novel.status === 'Đang ra' ? 'selected' : ''}>Đang ra</option>
+                          <option value="Hoàn thành" ${novel.status === 'Hoàn thành' ? 'selected' : ''}>Hoàn thành</option>
+                          <option value="Tạm ngưng" ${novel.status === 'Tạm ngưng' ? 'selected' : ''}>Tạm ngưng</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] text-gray-400 mb-0.5">Thể Loại (cách nhau dấu phẩy)</label>
+                      <input type="text" value="${escapeHtml((novel.genres || []).join(', '))}"
+                             oninput="adminUpdateNovelGenres(this.value)"
+                             placeholder="Tiên Hiệp, Phàm Nhân Lưu..."
+                             class="w-full px-2.5 py-1.5 rounded-lg bg-ink-900 border border-gold-500/30 text-xs text-gray-100 focus:border-gold-500 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] text-gray-400 mb-0.5">Chữ Ấn Triện Bìa Sách</label>
+                      <input type="text" maxlength="14" value="${escapeHtml(novel.coverSeal || '')}"
+                             oninput="adminUpdateNovelField('coverSeal', this.value)"
+                             placeholder="VD: THÁI HUYỀN"
+                             class="w-full px-2.5 py-1.5 rounded-lg bg-ink-900 border border-gold-500/30 text-xs text-gold-300 uppercase focus:border-gold-500 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] text-gray-400 mb-0.5">Văn Án / Giới Thiệu</label>
+                      <textarea rows="3" oninput="adminUpdateNovelField('synopsis', this.value)"
+                                class="w-full px-2.5 py-1.5 rounded-lg bg-ink-900 border border-gold-500/30 text-xs text-gray-200 focus:border-gold-500 focus:outline-none">${escapeHtml(novel.synopsis || '')}</textarea>
+                    </div>
+                    <div class="flex justify-end">
+                      <button onclick="adminDeleteNovel('${novel.id}')" class="text-xs text-red-400 hover:text-red-300 underline">
+                        Xóa Bộ Truyện Này
+                      </button>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Step 2: Chương -> Phần -> Tập Tree Builder -->
+              ${novel ? `
+                <div class="bg-ink-800/90 gold-border rounded-2xl p-4 space-y-4">
+                  <!-- CHƯƠNG -->
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <h4 class="font-display text-sm font-bold text-gold-400">2. Danh Sách Chương</h4>
+                      <button onclick="adminAddChuong()" class="px-2.5 py-1 rounded bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-500/40 text-xs font-medium transition">
+                        + Thêm Chương
+                      </button>
+                    </div>
+                    <div class="space-y-1.5 max-h-36 overflow-y-auto">
+                      ${(novel.chuongs || []).map(c => `
+                        <div onclick="adminSelectChuong('${c.id}')"
+                             class="cursor-pointer px-3 py-1.5 rounded-lg border text-xs flex items-center justify-between gap-2 ${
+                               c.id === adm.chuongId
+                                 ? 'bg-gold-500/20 border-gold-500 text-gold-300 font-semibold'
+                                 : 'bg-ink-900 border-gold-500/15 text-gray-300 hover:border-gold-500/40'
+                             }">
+                          <span class="truncate">${escapeHtml(c.title)}</span>
+                          <span class="text-[10px] text-gray-500 shrink-0">${(c.phans || []).length} Phần</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                    ${chuong ? `
+                      <div class="mt-2 flex items-center gap-1.5">
+                        <input type="text" value="${escapeHtml(chuong.title)}"
+                               oninput="adminRenameChuong(this.value)"
+                               class="flex-1 px-2.5 py-1 rounded bg-ink-950 border border-gold-500/30 text-xs text-gold-300 focus:outline-none" />
+                        <button onclick="adminDeleteChuong('${chuong.id}')" title="Xóa Chương"
+                                class="px-2 py-1 rounded bg-crimson-700/40 hover:bg-crimson-600 text-red-200 text-xs">
+                          Xóa
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <!-- PHẦN (Auto Roman Numerals I, II, III...) -->
+                  ${chuong ? `
+                    <div class="pt-3 border-t border-gold-500/20">
+                      <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-display text-sm font-bold text-gold-400">3. Phần (Tự Gợi Ý Số La Mã)</h4>
+                        <button onclick="adminAddPhan()" class="px-2.5 py-1 rounded bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-500/40 text-xs font-medium transition">
+                          + Thêm Phần ${toRomanNumeral((chuong.phans || []).length + 1)}
+                        </button>
+                      </div>
+                      <div class="space-y-1.5 max-h-36 overflow-y-auto">
+                        ${(chuong.phans || []).map(p => `
+                          <div onclick="adminSelectPhan('${p.id}')"
+                               class="cursor-pointer px-3 py-1.5 rounded-lg border text-xs flex items-center justify-between gap-2 ${
+                                 p.id === adm.phanId
+                                   ? 'bg-gold-500/20 border-gold-500 text-gold-300 font-semibold'
+                                   : 'bg-ink-900 border-gold-500/15 text-gray-300 hover:border-gold-500/40'
+                               }">
+                            <span class="truncate">${escapeHtml(p.title)}</span>
+                            <span class="text-[10px] text-gray-500 shrink-0">${(p.taps || []).length} Tập</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                      ${phan ? `
+                        <div class="mt-2 flex items-center gap-1.5">
+                          <input type="text" value="${escapeHtml(phan.title)}"
+                                 oninput="adminRenamePhan(this.value)"
+                                 class="flex-1 px-2.5 py-1 rounded bg-ink-950 border border-gold-500/30 text-xs text-gold-300 focus:outline-none" />
+                          <button onclick="adminDeletePhan('${phan.id}')" title="Xóa Phần"
+                                  class="px-2 py-1 rounded bg-crimson-700/40 hover:bg-crimson-600 text-red-200 text-xs">
+                            Xóa
+                          </button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+
+                  <!-- TẬP -->
+                  ${phan ? `
+                    <div class="pt-3 border-t border-gold-500/20">
+                      <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-display text-sm font-bold text-gold-400">4. Danh Sách Tập</h4>
+                        <button onclick="adminAddTap()" class="px-2.5 py-1 rounded bg-gold-500 hover:bg-gold-400 text-ink-950 font-bold text-xs transition">
+                          + Thêm Tập ${(phan.taps || []).length + 1}
+                        </button>
+                      </div>
+                      <div class="space-y-1.5 max-h-48 overflow-y-auto">
+                        ${(phan.taps || []).map(t => `
+                          <div onclick="adminSelectTap('${t.id}')"
+                               class="cursor-pointer px-3 py-2 rounded-lg border text-xs flex items-center justify-between gap-2 ${
+                                 t.id === adm.tapId
+                                   ? 'bg-gold-500/20 border-gold-500 text-gold-300 font-semibold'
+                                   : 'bg-ink-900 border-gold-500/15 text-gray-300 hover:border-gold-500/40'
+                               }">
+                            <span class="truncate">${escapeHtml(t.title)}</span>
+                            <span class="text-[10px] text-gray-500 shrink-0">${countWords(t.content)} chữ</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- RIGHT COLUMN (8 cols): Large Rich Episode Content Editor -->
+            <div class="lg:col-span-8">
+              <div class="bg-ink-800/95 gold-border scroll-frame rounded-2xl p-5 sm:p-6 h-full flex flex-col">
+                ${tap ? `
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-gold-500/25">
+                    <div>
+                      <div class="text-xs text-gold-500/80">
+                        ${escapeHtml(novel.title)} ➔ ${escapeHtml(chuong.title)} ➔ ${escapeHtml(phan.title)}
+                      </div>
+                      <h3 class="font-display text-lg font-bold text-gold-400 mt-0.5">Khung Soạn Thảo Nội Dung Tập</h3>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <button onclick="formatAdminEpisodeText()"
+                              class="px-3 py-1.5 rounded-lg bg-ink-900 hover:bg-ink-700 text-xs text-gray-300 border border-gold-500/30 transition"
+                              title="Tự động chuẩn hóa khoảng trắng và dòng trống">
+                        ✦ Chuẩn Hóa Đoạn Văn
+                      </button>
+                      <button onclick="adminDeleteTap('${tap.id}')"
+                              class="px-3 py-1.5 rounded-lg bg-crimson-700/40 hover:bg-crimson-600 text-red-200 text-xs font-medium transition">
+                        Xóa Tập Này
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 space-y-4 flex-1 flex flex-col">
+                    <div>
+                      <label class="block text-xs text-gray-400 mb-1">Tiêu Đề Tập</label>
+                      <input type="text"
+                             value="${escapeHtml(tap.title)}"
+                             oninput="adminUpdateTapField('title', this.value)"
+                             placeholder="Ví dụ: Tập 1: Đêm Mưa Cổ Tỉnh"
+                             class="w-full px-3.5 py-2.5 rounded-xl bg-ink-900 border border-gold-500/35 focus:border-gold-500 text-base font-semibold text-gold-300 focus:outline-none" />
+                    </div>
+
+                    <div class="flex-1 flex flex-col">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs text-gray-400">Nội Dung Truyện (Dán hoặc gõ trực tiếp nội dung tập)</label>
+                        <div class="text-xs font-mono bg-ink-900 px-3 py-1 rounded-full border border-gold-500/30 text-gold-400">
+                          Số chữ: <strong id="live-word-count">${countWords(tap.content).toLocaleString('vi-VN')}</strong> chữ
+                        </div>
+                      </div>
+
+                      <textarea
+                        id="admin-tap-content-textarea"
+                        oninput="adminUpdateTapContent(this.value)"
+                        rows="18"
+                        placeholder="Dán nội dung tập truyện vào đây... Mỗi đoạn văn cách nhau bằng phím Enter."
+                        class="w-full flex-1 min-h-[380px] p-4 rounded-xl bg-ink-950 border border-gold-500/30 focus:border-gold-500 text-gray-200 font-serif text-base leading-relaxed focus:outline-none resize-y"
+                      >${escapeHtml(tap.content || '')}</textarea>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+                      <span>✓ Dữ liệu tự động lưu nháp tức thì trên trình duyệt.</span>
+                      <button onclick="openEpisode('${novel.id}', '${chuong.id}', '${phan.id}', '${tap.id}')"
+                              class="text-gold-400 hover:text-gold-300 underline font-medium">
+                        Xem trước giao diện đọc tập này →
+                      </button>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="my-auto py-16 text-center space-y-3">
+                    <div class="text-3xl text-gold-500/50">📜</div>
+                    <h3 class="font-display text-lg text-gold-400">Chưa Chọn Tập Để Soạn Thảo</h3>
+                    <p class="text-sm text-gray-400 max-w-md mx-auto">
+                      Hãy chọn hoặc tạo mới một Bộ Truyện ➔ Chương ➔ Phần ➔ Tập ở cột bên trái để bắt đầu viết nội dung.
+                    </p>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+
+          <!-- Utility Footer inside Admin: Reset Sample / Import truyen.js -->
+          <div class="bg-ink-900/70 border border-gold-500/20 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400">
+            <div>
+              Công cụ khôi phục &amp; nhập liệu dự phòng:
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-ink-800 hover:bg-ink-700 text-gray-200 border border-gold-500/30 transition">
+                <span>📂 Nhập từ file truyen.js trên máy</span>
+                <input type="file" accept=".js,.json" onchange="importTruyenJsFromFile(event)" class="hidden" />
+              </label>
+
+              <button onclick="resetToSampleLibrary()" class="px-3 py-1.5 rounded-lg bg-ink-800 hover:bg-crimson-700/40 text-gray-300 hover:text-red-200 border border-gray-700 transition">
+                ↺ Khôi Phục Dữ Liệu Tu Tiên Mẫu
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Admin CRUD Handlers ---
+    function adminSelectNovel(id) {
+      APP_STATE.admin.novelId = id;
+      APP_STATE.admin.chuongId = null;
+      APP_STATE.admin.phanId = null;
+      APP_STATE.admin.tapId = null;
+      renderApp();
+    }
+
+    function adminSelectChuong(id) {
+      APP_STATE.admin.chuongId = id;
+      APP_STATE.admin.phanId = null;
+      APP_STATE.admin.tapId = null;
+      renderApp();
+    }
+
+    function adminSelectPhan(id) {
+      APP_STATE.admin.phanId = id;
+      APP_STATE.admin.tapId = null;
+      renderApp();
+    }
+
+    function adminSelectTap(id) {
+      APP_STATE.admin.tapId = id;
+      renderApp();
+    }
+
+    function adminCreateNovel() {
+      const newNovel = {
+        id: generateId('truyen'),
+        title: `Tân Bộ Tiên Hiệp #${APP_STATE.library.length + 1}`,
+        author: 'Đạo Hữu Vô Danh',
+        genres: ['Tiên Hiệp'],
+        status: 'Đang ra',
+        coverSeal: 'TIÊN ĐẠO',
+        coverColor: 'from-amber-900/60 via-ink-800 to-ink-900',
+        synopsis: 'Nhập lời giới thiệu bộ truyện tại đây...',
+        chuongs: [
+          {
+            id: generateId('ch'),
+            title: 'Chương 1: Khởi Đầu Tu Chân',
+            phans: [
+              {
+                id: generateId('ph'),
+                title: 'Phần I: Nhập Đạo',
+                taps: [
+                  {
+                    id: generateId('tap'),
+                    title: 'Tập 1: Khai Quyển',
+                    content: 'Viết nội dung tập đầu tiên tại đây...'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      };
+      APP_STATE.library.unshift(newNovel);
+      APP_STATE.admin.novelId = newNovel.id;
+      APP_STATE.admin.chuongId = newNovel.chuongs[0].id;
+      APP_STATE.admin.phanId = newNovel.chuongs[0].phans[0].id;
+      APP_STATE.admin.tapId = newNovel.chuongs[0].phans[0].taps[0].id;
+      saveDraftToLocalStorage();
+      showToast('Đã khai sáng bộ truyện mới!', 'success');
+      renderApp();
+    }
+
+    function adminUpdateNovelField(field, value) {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      if (!novel) return;
+      novel[field] = value;
+      saveDraftToLocalStorage();
+      if (field === 'title') {
+        // Soft-update list item title without losing input focus
+        renderAppPreservingFocus();
+      }
+    }
+
+    function adminUpdateNovelGenres(rawStr) {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      if (!novel) return;
+      novel.genres = rawStr.split(',').map(s => s.trim()).filter(Boolean);
+      saveDraftToLocalStorage();
+    }
+
+    function adminDeleteNovel(novelId) {
+      showConfirmDialog(
+        'Xóa Bộ Truyện',
+        'Bạn có chắc chắn muốn xóa toàn bộ bộ truyện này cùng tất cả Chương, Phần và Tập bên trong?',
+        () => {
+          APP_STATE.library = APP_STATE.library.filter(n => n.id !== novelId);
+          APP_STATE.admin.novelId = null;
+          saveDraftToLocalStorage();
+          showToast('Đã xóa bộ truyện khỏi danh sách.', 'info');
+          renderApp();
+        }
+      );
+    }
+
+    function adminAddChuong() {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      if (!novel) return;
+      if (!novel.chuongs) novel.chuongs = [];
+      const nextNum = novel.chuongs.length + 1;
+      const newChuong = {
+        id: generateId('ch'),
+        title: `Chương ${nextNum}: Tân Chương`,
+        phans: [
+          {
+            id: generateId('ph'),
+            title: 'Phần I: Khởi Đầu',
+            taps: []
+          }
+        ]
+      };
+      novel.chuongs.push(newChuong);
+      APP_STATE.admin.chuongId = newChuong.id;
+      APP_STATE.admin.phanId = newChuong.phans[0].id;
+      APP_STATE.admin.tapId = null;
+      saveDraftToLocalStorage();
+      showToast(`Đã thêm ${newChuong.title}`, 'success');
+      renderApp();
+    }
+
+    function adminRenameChuong(val) {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      const chuong = novel?.chuongs?.find(c => c.id === APP_STATE.admin.chuongId);
+      if (!chuong) return;
+      chuong.title = val;
+      saveDraftToLocalStorage();
+      renderAppPreservingFocus();
+    }
+
+    function adminDeleteChuong(chuongId) {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      if (!novel) return;
+      showConfirmDialog('Xóa Chương', 'Xóa chương này sẽ xóa toàn bộ Phần và Tập bên trong. Tiếp tục?', () => {
+        novel.chuongs = (novel.chuongs || []).filter(c => c.id !== chuongId);
+        APP_STATE.admin.chuongId = null;
+        saveDraftToLocalStorage();
+        renderApp();
+      });
+    }
+
+    function adminAddPhan() {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      const chuong = novel?.chuongs?.find(c => c.id === APP_STATE.admin.chuongId);
+      if (!chuong) return;
+      if (!chuong.phans) chuong.phans = [];
+      const nextRoman = toRomanNumeral(chuong.phans.length + 1);
+      const newPhan = {
+        id: generateId('ph'),
+        title: `Phần ${nextRoman}: `,
+        taps: []
+      };
+      chuong.phans.push(newPhan);
+      APP_STATE.admin.phanId = newPhan.id;
+      APP_STATE.admin.tapId = null;
+      saveDraftToLocalStorage();
+      showToast(`Đã thêm Phần ${nextRoman}`, 'success');
+      renderApp();
+    }
+
+    function adminRenamePhan(val) {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      const chuong = novel?.chuongs?.find(c => c.id === APP_STATE.admin.chuongId);
+      const phan = chuong?.phans?.find(p => p.id === APP_STATE.admin.phanId);
+      if (!phan) return;
+      phan.title = val;
+      saveDraftToLocalStorage();
+      renderAppPreservingFocus();
+    }
+
+    function adminDeletePhan(phanId) {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      const chuong = novel?.chuongs?.find(c => c.id === APP_STATE.admin.chuongId);
+      if (!chuong) return;
+      showConfirmDialog('Xóa Phần', 'Xóa phần này sẽ xóa toàn bộ các Tập bên trong. Tiếp tục?', () => {
+        chuong.phans = (chuong.phans || []).filter(p => p.id !== phanId);
+        APP_STATE.admin.phanId = null;
+        saveDraftToLocalStorage();
+        renderApp();
+      });
+    }
+
+    function adminAddTap() {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      const chuong = novel?.chuongs?.find(c => c.id === APP_STATE.admin.chuongId);
+      const phan = chuong?.phans?.find(p => p.id === APP_STATE.admin.phanId);
+      if (!phan) return;
+      if (!phan.taps) phan.taps = [];
+      const nextNum = phan.taps.length + 1;
+      const newTap = {
+        id: generateId('tap'),
+        title: `Tập ${nextNum}: `,
+        content: ''
+      };
+      phan.taps.push(newTap);
+      APP_STATE.admin.tapId = newTap.id;
+      saveDraftToLocalStorage();
+      showToast(`Đã tạo Tập ${nextNum}`, 'success');
+      renderApp();
+    }
+
+    function adminUpdateTapField(field, val) {
+      const tap = getCurrentAdminTap();
+      if (!tap) return;
+      tap[field] = val;
+      saveDraftToLocalStorage();
+      renderAppPreservingFocus();
+    }
+
+    function adminUpdateTapContent(val) {
+      const tap = getCurrentAdminTap();
+      if (!tap) return;
+      tap.content = val;
+      saveDraftToLocalStorage();
+      const counterEl = document.getElementById('live-word-count');
+      if (counterEl) {
+        counterEl.textContent = countWords(val).toLocaleString('vi-VN');
+      }
+    }
+
+    function formatAdminEpisodeText() {
+      const tap = getCurrentAdminTap();
+      if (!tap || !tap.content) return;
+      const cleaned = tap.content
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .join('\n\n');
+      tap.content = cleaned;
+      saveDraftToLocalStorage();
+      showToast('Đã chuẩn hóa khoảng cách các đoạn văn!', 'success');
+      renderApp();
+    }
+
+    function adminDeleteTap(tapId) {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      const chuong = novel?.chuongs?.find(c => c.id === APP_STATE.admin.chuongId);
+      const phan = chuong?.phans?.find(p => p.id === APP_STATE.admin.phanId);
+      if (!phan) return;
+      showConfirmDialog('Xóa Tập Truyện', 'Bạn có chắc chắn muốn xóa vĩnh viễn tập truyện này?', () => {
+        phan.taps = (phan.taps || []).filter(t => t.id !== tapId);
+        APP_STATE.admin.tapId = null;
+        saveDraftToLocalStorage();
+        renderApp();
+      });
+    }
+
+    function getCurrentAdminTap() {
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.admin.novelId);
+      const chuong = novel?.chuongs?.find(c => c.id === APP_STATE.admin.chuongId);
+      const phan = chuong?.phans?.find(p => p.id === APP_STATE.admin.phanId);
+      return phan?.taps?.find(t => t.id === APP_STATE.admin.tapId) || null;
+    }
+
+    function toggleTokenVisibility() {
+      const input = document.getElementById('gh-token-input');
+      if (!input) return;
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    // Preserve active input focus and cursor while updating sidebar labels
+    function renderAppPreservingFocus() {
+      const active = document.activeElement;
+      const isInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+      const selStart = isInput ? active.selectionStart : null;
+      const selEnd = isInput ? active.selectionEnd : null;
+      const placeholder = isInput ? active.getAttribute('placeholder') : null;
+      const value = isInput ? active.value : null;
+
+      renderApp();
+
+      if (isInput) {
+        const candidates = document.querySelectorAll(active.tagName.toLowerCase());
+        for (const el of candidates) {
+          if (el.value === value && el.getAttribute('placeholder') === placeholder) {
+            el.focus();
+            if (selStart !== null) el.setSelectionRange(selStart, selEnd);
+            break;
+          }
+        }
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 9. SERIALIZATION, LOCAL DOWNLOAD & GITHUB REST API PUBLISHING
+     * ============================================================================
+     */
+    function generateTruyenJsPayload() {
+      const timestamp = new Date().toLocaleString('vi-VN');
+      const jsonBody = JSON.stringify(APP_STATE.library, null, 2);
+      return `// Tàng Kinh Các - Dữ liệu thư viện truyện tự động xuất bản\n// Cập nhật lần cuối: ${timestamp}\nwindow.THU_VIEN_TRUYEN = ${jsonBody};\n`;
+    }
+
+    // UTF-8 safe Base64 encoder for Vietnamese characters
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function downloadTruyenJsFile() {
+      const content = generateTruyenJsPayload();
+      const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'truyen.js';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file truyen.js về máy! Hãy đặt cùng thư mục với index.html.', 'success');
+    }
+
+    function setGitHubStatus(type, title, detailHtml) {
+      const box = document.getElementById('github-status-box');
+      if (!box) return;
+      box.classList.remove('hidden', 'border-gold-500/40', 'bg-ink-900', 'text-gold-300', 'border-jade-500', 'bg-jade-600/15', 'text-emerald-300', 'border-red-500', 'bg-red-950/50', 'text-red-300');
+
+      if (type === 'loading') {
+        box.classList.add('border-gold-500/40', 'bg-ink-900', 'text-gold-300');
+      } else if (type === 'success') {
+        box.classList.add('border-jade-500', 'bg-jade-600/15', 'text-emerald-300');
+      } else {
+        box.classList.add('border-red-500', 'bg-red-950/50', 'text-red-300');
+      }
+
+      box.innerHTML = `
+        <div class="font-bold flex items-center gap-2">
+          <span>${type === 'loading' ? '⏳' : type === 'success' ? '✦' : '✖'}</span>
+          <span>${escapeHtml(title)}</span>
+        </div>
+        <div class="text-xs mt-1.5 leading-relaxed opacity-90">${detailHtml}</div>
+      `;
+    }
+
+    async function publishToGitHub() {
+      const cfg = getGitHubConfig();
+      const owner = (cfg.owner || '').trim();
+      const repo = (cfg.repo || '').trim();
+      const branch = (cfg.branch || 'main').trim() || 'main';
+      const token = (cfg.token || '').trim();
+
+      if (!owner || !repo || !token) {
+        setGitHubStatus(
+          'error',
+          'Thiếu thông tin cấu hình GitHub!',
+          'Vui lòng điền đầy đủ <strong>GitHub Username</strong>, <strong>Tên Repository</strong> và <strong>Personal Access Token (Classic)</strong> có quyền <code>repo</code>.'
+        );
+        showToast('Vui lòng nhập đầy đủ cấu hình GitHub trước khi xuất bản.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('publish-github-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-60', 'cursor-wait');
+      }
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/truyen.js`;
+      setGitHubStatus('loading', 'Đang kết nối tới GitHub API...', `Đang kiểm tra trạng thái file <code>truyen.js</code> tại <strong>${escapeHtml(owner)}/${escapeHtml(repo)}</strong> (nhánh <code>${escapeHtml(branch)}</code>)...`);
+
+      try {
+        // Step 1: GET existing file metadata to fetch SHA (if file exists)
+        let existingSha = null;
+        const getResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `token ${token}`,
+            'Accept': 'application/vnd.github.v3+json'
+          }
+        });
+
+        if (getResp.status === 200) {
+          const fileData = await getResp.json();
+          existingSha = fileData.sha;
+        } else if (getResp.status !== 404) {
+          const errJson = await getResp.json().catch(() => ({}));
+          throw new Error(`Lỗi kiểm tra file (${getResp.status}): ${errJson.message || getResp.statusText}`);
+        }
+
+        // Step 2: Encode payload & PUT to GitHub Contents API
+        const jsPayload = generateTruyenJsPayload();
+        const base64Content = utf8ToBase64(jsPayload);
+
+        const putBody = {
+          message: `Cập nhật Tàng Kinh Các (truyen.js) - ${new Date().toLocaleString('vi-VN')}`,
+          content: base64Content,
+          branch: branch
+        };
+        if (existingSha) {
+          putBody.sha = existingSha;
+        }
+
+        setGitHubStatus('loading', 'Đang truyền tải kinh thư lên GitHub...', 'Đang ghi đè dữ liệu <code>window.THU_VIEN_TRUYEN</code> lên kho lưu trữ...');
+
+        const putResp = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `token ${token}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(putBody)
+        });
+
+        const putData = await putResp.json().catch(() => ({}));
+
+        if (!putResp.ok) {
+          throw new Error(`GitHub từ chối cập nhật (${putResp.status}): ${putData.message || putResp.statusText}`);
+        }
+
+        // Sync window.THU_VIEN_TRUYEN in current runtime as well
+        window.THU_VIEN_TRUYEN = JSON.parse(JSON.stringify(APP_STATE.library));
+        APP_STATE.dataSourceLabel = 'GitHub (Đã Đồng Bộ)';
+        const badgeEl = document.getElementById('data-source-text');
+        if (badgeEl) badgeEl.textContent = APP_STATE.dataSourceLabel;
+
+        const commitUrl = putData.commit?.html_url || `https://github.com/${owner}/${repo}`;
+        setGitHubStatus(
+          'success',
+          'Xuất bản lên GitHub thành công!',
+          `File <strong>truyen.js</strong> đã được cập nhật trực tiếp lên <strong>${escapeHtml(owner)}/${escapeHtml(repo)}</strong>.<br/>
+           Mã Commit: <a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener" class="underline font-mono text-gold-300">${escapeHtml((putData.commit?.sha || '').substring(0, 7))} ↗</a>
+           • GitHub Pages sẽ tự động làm mới sau 30–60 giây.`
+        );
+        showToast('Xuất bản lên GitHub thành công!', 'success');
+      } catch (err) {
+        console.error('GitHub Publish Error:', err);
+        setGitHubStatus(
+          'error',
+          'Xuất bản thất bại!',
+          `${escapeHtml(err.message)}<br/><em>Gợi ý: Kiểm tra lại Token (phải có quyền <code>repo</code>), tên Username/Repository hoặc dùng nút "Tải file truyen.js về máy" để dự phòng.</em>`
+        );
+        showToast('Lỗi xuất bản lên GitHub. Xem chi tiết thông báo!', 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-60', 'cursor-wait');
+        }
+      }
+    }
+
+    function importTruyenJsFromFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const text = e.target.result;
+          // Extract JSON array assigned to window.THU_VIEN_TRUYEN = [...]
+          const match = text.match(/window\.THU_VIEN_TRUYEN\s*=\s*(\[[\s\S]*\])\s*;?\s*$/);
+          const rawJson = match ? match[1] : text.trim();
+          const parsed = JSON.parse(rawJson);
+          if (!Array.isArray(parsed)) throw new Error('Định dạng không phải mảng truyện.');
+          APP_STATE.library = parsed;
+          APP_STATE.admin.novelId = null;
+          saveDraftToLocalStorage();
+          showToast(`Đã nhập thành công ${parsed.length} bộ truyện từ file!`, 'success');
+          renderApp();
+        } catch (err) {
+          showToast('File không hợp lệ! Hãy chọn đúng file truyen.js của Tàng Kinh Các.', 'error');
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+      event.target.value = '';
+    }
+
+    function resetToSampleLibrary() {
+      showConfirmDialog(
+        'Khôi Phục Dữ Liệu Mẫu',
+        'Thao tác này sẽ ghi đè bản nháp hiện tại trên trình duyệt bằng dữ liệu tu tiên mẫu ban đầu. Bạn có chắc chắn?',
+        () => {
+          localStorage.removeItem(STORAGE_KEYS.LIBRARY_DRAFT);
+          APP_STATE.library = JSON.parse(JSON.stringify(SAMPLE_LIBRARY_DATA));
+          APP_STATE.admin.novelId = null;
+          APP_STATE.dataSourceLabel = 'Bản Mẫu Tu Tiên';
+          const badgeEl = document.getElementById('data-source-text');
+          if (badgeEl) badgeEl.textContent = APP_STATE.dataSourceLabel;
+          showToast('Đã khôi phục dữ liệu tu tiên mẫu!', 'info');
+          renderApp();
+        }
+      );
+    }
+
+    /**
+     * ============================================================================
+     * 10. MAIN RENDER ROUTER & BOOTSTRAP
+     * ============================================================================
+     */
+    function renderApp() {
+      const mainEl = document.getElementById('app-main');
+      if (!mainEl) return;
+
+      switch (APP_STATE.view) {
+        case 'novel':
+          mainEl.innerHTML = renderNovelDetailView();
+          break;
+        case 'reader':
+          mainEl.innerHTML = renderReaderView();
+          break;
+        case 'admin':
+          mainEl.innerHTML = renderAdminView();
+          break;
+        case 'home':
+        default:
+          mainEl.innerHTML = renderHomeView();
+          break;
+      }
+    }
+
+    // Keyboard shortcuts in Reader mode (Left/Right arrows for Prev/Next episode)
+    document.addEventListener('keydown', (e) => {
+      if (APP_STATE.view !== 'reader') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+
+      const novel = APP_STATE.library.find(n => n.id === APP_STATE.selectedNovelId);
+      if (!novel) return;
+      const flat = getFlattenedEpisodes(novel);
+      const idx = flat.findIndex(item => item.tapId === APP_STATE.selectedTapId);
+
+      if (e.key === 'ArrowLeft' && idx > 0) {
+        const prev = flat[idx - 1];
+        openEpisode(novel.id, prev.chuongId, prev.phanId, prev.tapId);
+      } else if (e.key === 'ArrowRight' && idx >= 0 && idx < flat.length - 1) {
+        const next = flat[idx + 1];
+        openEpisode(novel.id, next.chuongId, next.phanId, next.tapId);
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initLibraryData();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
