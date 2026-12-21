@@ -245,6 +245,7 @@
   <!-- Attempt to load external ./truyen.js if present in the same directory -->
   <script>
     window.__TRUYEN_JS_FAILED__ = false;
+    window.__TRUYEN_JS_VERSION__ = null;
   </script>
   <script src="./truyen.js" onerror="window.__TRUYEN_JS_FAILED__ = true;"></script>
 </head>
@@ -635,17 +636,27 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
         deviceId: '',
         count: 0,
         source: 'local', // 'counterapi' | 'local'
-        novelCounts: {}, // { [novelId]: number }
+        novelCounts: {},
         novelSource: 'local'
       },
       linhKhiEnabled: true,
-      // Admin workspace selection
       admin: {
         novelId: null,
         chuongId: null,
         phanId: null,
-        tapId: null,
-        activeTab: 'editor' // 'editor' | 'github'
+        tapId: null
+      },
+      history: {
+        novelId: null,
+        chuongId: null,
+        phanId: null,
+        tapId: null
+      },
+      autoSync: {
+        timerId: null,
+        lastSignature: '',
+        isChecking: false,
+        intervalMs: 120000 // Tự kiểm tra mỗi 2 phút
       }
     };
 
@@ -700,6 +711,7 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
       if (hasExternalFile) {
         APP_STATE.library = JSON.parse(JSON.stringify(window.THU_VIEN_TRUYEN));
         APP_STATE.dataSourceLabel = 'truyen.js (Trực Tuyến)';
+        APP_STATE.autoSync.lastSignature = computeLibrarySignature(APP_STATE.library);
       } else if (localDraftRaw) {
         try {
           const parsed = JSON.parse(localDraftRaw);
@@ -739,6 +751,119 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
 
       // Initialize Unique Device Visitor Counter
       initVisitorCounter();
+
+      // Start background auto-sync for ./truyen.js (no F5 required)
+      initAutoSyncTruyenJs();
+    }
+
+    function computeLibrarySignature(lib) {
+      try {
+        const raw = JSON.stringify(lib || []);
+        let hash = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+          hash ^= raw.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return `${raw.length}:${(hash >>> 0).toString(16)}`;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function fetchLatestTruyenJs({ silent = true } = {}) {
+      if (APP_STATE.autoSync.isChecking) return Promise.resolve(false);
+      // Skip network fetch on file:// where dynamic cache-busting script tags can be restricted
+      if (window.location.protocol === 'file:') return Promise.resolve(false);
+
+      APP_STATE.autoSync.isChecking = true;
+      const cacheBuster = `t=${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const url = `./truyen.js?${cacheBuster}`;
+
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = url;
+        script.async = true;
+
+        const cleanup = () => {
+          APP_STATE.autoSync.isChecking = false;
+          script.remove();
+        };
+
+        script.onload = () => {
+          const candidate = window.THU_VIEN_TRUYEN;
+          if (!Array.isArray(candidate) || candidate.length === 0) {
+            cleanup();
+            resolve(false);
+            return;
+          }
+
+          const newSig = computeLibrarySignature(candidate);
+          const currentSig = APP_STATE.autoSync.lastSignature || computeLibrarySignature(APP_STATE.library);
+
+          if (newSig && newSig !== currentSig) {
+            APP_STATE.library = JSON.parse(JSON.stringify(candidate));
+            APP_STATE.autoSync.lastSignature = newSig;
+            APP_STATE.dataSourceLabel = 'truyen.js (Tự Cập Nhật)';
+
+            const badgeEl = document.getElementById('data-source-text');
+            if (badgeEl) badgeEl.textContent = APP_STATE.dataSourceLabel;
+
+            updateHeaderContinueButton();
+
+            // Re-render current view while preserving reader/admin context if possible
+            if (APP_STATE.view === 'admin') {
+              ensureValidAdminSelection();
+            }
+            renderApp();
+
+            if (!silent) {
+              showToast('Đã tự động cập nhật kinh thư mới từ truyen.js!', 'success');
+            } else {
+              showToast('Phát hiện bản cập nhật mới — Đã làm mới mục lục!', 'info');
+            }
+            cleanup();
+            resolve(true);
+          } else {
+            cleanup();
+            resolve(false);
+          }
+        };
+
+        script.onerror = () => {
+          cleanup();
+          resolve(false);
+        };
+
+        document.head.appendChild(script);
+      });
+    }
+
+    function initAutoSyncTruyenJs() {
+      // Immediate fresh check right after initial paint (bypasses browser/CDN stale memory)
+      setTimeout(() => {
+        fetchLatestTruyenJs({ silent: true });
+      }, 600);
+
+      // Re-check whenever user switches back to the tab or focuses the window
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          fetchLatestTruyenJs({ silent: false });
+        }
+      });
+
+      window.addEventListener('focus', () => {
+        fetchLatestTruyenJs({ silent: false });
+      });
+
+      // Periodic background poll
+      if (APP_STATE.autoSync.timerId) {
+        clearInterval(APP_STATE.autoSync.timerId);
+      }
+      APP_STATE.autoSync.timerId = setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          fetchLatestTruyenJs({ silent: false });
+        }
+      }, APP_STATE.autoSync.intervalMs);
     }
 
     /**
