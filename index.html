@@ -167,6 +167,79 @@
     .animate-fade-in {
       animation: fadeIn 0.28s ease-out forwards;
     }
+
+    /* ==================== SHIMMER / LINH KHÍ EFFECTS ==================== */
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes subtleBlink {
+      0%, 100% { opacity: 0.72; box-shadow: 0 0 8px rgba(212, 175, 55, 0.25); }
+      50% { opacity: 1; box-shadow: 0 0 18px rgba(212, 175, 55, 0.55); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    body.linh-khi-on .shimmer-title {
+      background: linear-gradient(90deg, #B59024 0%, #F5E096 28%, #D4AF37 50%, #FFF4C2 72%, #B59024 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      animation: goldShimmer 5.5s linear infinite;
+    }
+
+    body.linh-khi-on .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    body.linh-khi-on .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 248, 200, 0.35), transparent);
+      transform: skewX(-20deg);
+      animation: sweepSheen 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sweepSheen {
+      0% { left: -120%; }
+      45%, 100% { left: 160%; }
+    }
+
+    body.linh-khi-on .seal-sparkle {
+      animation: subtleBlink 3.2s ease-in-out infinite;
+    }
+
+    body.linh-khi-on .scroll-frame::before,
+    body.linh-khi-on .scroll-frame::after {
+      filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.65));
+    }
+
+    #linh-khi-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.45s ease;
+    }
+
+    body.linh-khi-off #linh-khi-canvas {
+      opacity: 0;
+    }
+
+    .music-pulse {
+      animation: subtleBlink 2.2s ease-in-out infinite;
+    }
   </style>
 
   <!-- Attempt to load external ./truyen.js if present in the same directory -->
@@ -175,24 +248,27 @@
   </script>
   <script src="./truyen.js" onerror="window.__TRUYEN_JS_FAILED__ = true;"></script>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-gold-500/30 selection:text-gold-300">
+<body class="min-h-screen flex flex-col selection:bg-gold-500/30 selection:text-gold-300 linh-khi-on">
+
+  <!-- Ambient Linh Khí Particle Canvas -->
+  <canvas id="linh-khi-canvas" aria-hidden="true"></canvas>
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 bg-ink-900/95 backdrop-blur-md border-b border-gold-500/30 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand Logo -->
       <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
-        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-500/20 to-ink-800 border border-gold-500/60 flex items-center justify-center shadow-inner group-hover:border-gold-400 transition">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-500/20 to-ink-800 border border-gold-500/60 flex items-center justify-center shadow-inner group-hover:border-gold-400 transition seal-sparkle">
           <svg class="w-6 h-6 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wider text-gold-500 group-hover:text-gold-300 transition">
+            <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wider text-gold-500 group-hover:text-gold-300 transition shimmer-title">
               TÀNG KINH CÁC
             </h1>
-            <span class="hidden sm:inline-block text-[10px] font-serif px-1.5 py-0.5 rounded imperial-seal font-semibold">
+            <span class="hidden sm:inline-block text-[10px] font-serif px-1.5 py-0.5 rounded imperial-seal font-semibold seal-sparkle">
               TIÊN HIỆP
             </span>
           </div>
@@ -201,10 +277,27 @@
       </button>
 
       <!-- Header Right Actions -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="navigateTo('home')" id="nav-home-btn" class="px-3 py-1.5 rounded-lg text-sm font-medium text-gold-400 hover:bg-gold-500/10 border border-transparent hover:border-gold-500/30 transition flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Unique Visitor Counter Badge -->
+        <div id="visitor-counter-badge"
+             class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-full bg-ink-800/90 border border-gold-500/35 text-gold-300 shadow-inner"
+             title="Số lượt độc giả ghé thăm (mỗi thiết bị chỉ tính 1 lượt)">
+          <span class="text-gold-400">👁</span>
+          <span class="hidden sm:inline text-gray-400">Độc Giả:</span>
+          <strong id="visitor-count-value" class="font-mono text-gold-300">...</strong>
+        </div>
+
+        <!-- Toggle Linh Khí Sparkles -->
+        <button onclick="toggleLinhKhi()" id="toggle-linh-khi-btn"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-ink-800 hover:bg-ink-700 border border-gold-500/35 text-gold-300 transition flex items-center gap-1"
+                title="Bật/tắt hiệu ứng hạt linh khí lấp lánh">
+          <span id="linh-khi-icon">✨</span>
+          <span class="hidden md:inline" id="linh-khi-label">Linh Khí</span>
+        </button>
+
+        <button onclick="navigateTo('home')" id="nav-home-btn" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium text-gold-400 hover:bg-gold-500/10 border border-transparent hover:border-gold-500/30 transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          <span>Kinh Các</span>
+          <span class="hidden sm:inline">Kinh Các</span>
         </button>
 
         <button onclick="openContinueModalOrLast()" id="header-continue-btn" class="hidden px-3 py-1.5 rounded-lg text-sm font-medium bg-gold-500/15 text-gold-300 border border-gold-500/40 hover:bg-gold-500/25 transition items-center gap-1.5">
@@ -212,7 +305,7 @@
           <span class="hidden md:inline">Đọc Tiếp</span>
         </button>
 
-        <span id="data-source-badge" class="hidden lg:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-ink-800 border border-gold-500/25 text-gray-400" title="Nguồn dữ liệu hiện tại">
+        <span id="data-source-badge" class="hidden xl:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-ink-800 border border-gold-500/25 text-gray-400" title="Nguồn dữ liệu hiện tại">
           <span class="w-2 h-2 rounded-full bg-jade-500"></span>
           <span id="data-source-text">Bản Mẫu Tu Tiên</span>
         </span>
@@ -220,11 +313,69 @@
     </div>
   </header>
 
+  <!-- ==================== FLOATING ANCIENT MUSIC PLAYER ==================== -->
+  <div id="music-widget" class="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-2">
+    <!-- Expandable Panel -->
+    <div id="music-panel" class="hidden bg-ink-800/95 backdrop-blur-md gold-border-strong rounded-2xl p-3.5 w-64 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-gold-500/20">
+        <div class="flex items-center gap-1.5">
+          <span class="text-gold-400 text-sm">♫</span>
+          <span class="font-display text-xs font-bold text-gold-400 tracking-wide">Cổ Cầm Thanh Âm</span>
+        </div>
+        <button onclick="toggleMusicPanel()" class="text-gray-400 hover:text-gold-300 text-xs px-1">✕</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[10px] text-gray-400 mb-1 uppercase tracking-wider">Chọn Giai Điệu Tu Tiên</label>
+          <select id="music-track-select" onchange="changeMusicTrack(this.value)"
+                  class="w-full px-2.5 py-1.5 rounded-lg bg-ink-900 border border-gold-500/35 text-xs text-gold-300 focus:border-gold-500 focus:outline-none">
+            <option value="tinh-tam">Tĩnh Tâm Khúc (Đàn Tranh)</option>
+            <option value="thuy-mac">Thủy Mặc Vân Yên (Sáo Trúc)</option>
+            <option value="nguyet-ha">Nguyệt Hạ Độc Thư (Hòa Tấu)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-[10px] text-gray-400 mb-1">
+            <span>Âm Lượng</span>
+            <span id="music-volume-label" class="font-mono text-gold-300">45%</span>
+          </div>
+          <input type="range" id="music-volume-slider" min="0" max="100" value="45"
+                 oninput="changeMusicVolume(this.value)"
+                 class="w-full accent-amber-400 cursor-pointer h-1.5 bg-ink-900 rounded-lg" />
+        </div>
+
+        <button onclick="toggleAncientMusic()" id="music-panel-play-btn"
+                class="w-full py-2 rounded-lg bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-ink-950 font-bold text-xs transition btn-shimmer">
+          ▶ Khai Nhạc Cổ Phong
+        </button>
+
+        <p class="text-[10px] text-gray-500 leading-snug">
+          Nhạc ngũ cung tổng hợp trực tiếp bằng Web Audio API (offline, không cần MP3 ngoài).
+        </p>
+      </div>
+    </div>
+
+    <!-- Compact Floating Button -->
+    <div class="flex items-center gap-1.5">
+      <button onclick="toggleAncientMusic()" id="music-fab-btn"
+              class="w-11 h-11 rounded-full bg-ink-800/95 hover:bg-ink-700 border border-gold-500/60 text-gold-400 shadow-xl flex items-center justify-center transition seal-sparkle"
+              title="Bật / Tắt nhạc nền cổ phong">
+        <span id="music-fab-icon" class="text-lg">♪</span>
+      </button>
+      <button onclick="toggleMusicPanel()"
+              class="px-2.5 py-1.5 rounded-full bg-ink-800/90 hover:bg-ink-700 border border-gold-500/35 text-[11px] text-gold-300 shadow-lg transition">
+        <span id="music-status-text">Nhạc</span> ▾
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <main id="app-main" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
     <!-- Dynamic Views Injected Here -->
   </main>
 
@@ -450,8 +601,18 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
       READ_EPISODES: 'tkc_read_episodes_v1',
       READER_PREFS: 'tkc_reader_prefs_v1',
       GITHUB_CONFIG: 'tkc_github_config_v1',
-      ADMIN_UNLOCKED: 'tkc_admin_session_unlocked'
+      ADMIN_UNLOCKED: 'tkc_admin_session_unlocked',
+      // New keys (non-breaking)
+      DEVICE_ID: 'tang_kinh_cac_device_id_v1',
+      SITE_COUNTED: 'tang_kinh_cac_counted_v1',
+      LOCAL_VISITOR_COUNT: 'tang_kinh_cac_local_count_v1',
+      NOVEL_VIEWS_MAP: 'tang_kinh_cac_novel_views_v1',
+      LINH_KHI_ENABLED: 'tang_kinh_cac_linh_khi_v1',
+      MUSIC_PREFS: 'tang_kinh_cac_music_prefs_v1'
     };
+
+    const VISITOR_API_BASE = 'https://api.counterapi.dev/v1/tang-kinh-cac-tien-hiep/global-unique-visitors';
+    const NOVEL_VISITOR_API_PREFIX = 'https://api.counterapi.dev/v1/tang-kinh-cac-novel-views';
 
     const APP_STATE = {
       library: [],
@@ -470,6 +631,14 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
         lineHeight: 1.85,
         fontFamily: 'serif' // 'serif' | 'sans'
       },
+      visitor: {
+        deviceId: '',
+        count: 0,
+        source: 'local', // 'counterapi' | 'local'
+        novelCounts: {}, // { [novelId]: number }
+        novelSource: 'local'
+      },
+      linhKhiEnabled: true,
       // Admin workspace selection
       admin: {
         novelId: null,
@@ -562,6 +731,530 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
       const badgeEl = document.getElementById('data-source-text');
       if (badgeEl) badgeEl.textContent = APP_STATE.dataSourceLabel;
       updateHeaderContinueButton();
+
+      // Load Linh Khí preference
+      const savedLinhKhi = localStorage.getItem(STORAGE_KEYS.LINH_KHI_ENABLED);
+      APP_STATE.linhKhiEnabled = savedLinhKhi !== 'false';
+      applyLinhKhiState();
+
+      // Initialize Unique Device Visitor Counter
+      initVisitorCounter();
+    }
+
+    /**
+     * ============================================================================
+     * 2B. UNIQUE DEVICE VISITOR COUNTER (CounterAPI + LocalStorage Fallback)
+     * ============================================================================
+     */
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem(STORAGE_KEYS.DEVICE_ID);
+      if (!id) {
+        id = `dev-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 10)}`;
+        localStorage.setItem(STORAGE_KEYS.DEVICE_ID, id);
+      }
+      return id;
+    }
+
+    function loadNovelViewsMap() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.NOVEL_VIEWS_MAP)) || {};
+        // Support legacy object format { counted: true, count: 1 } as well as plain numbers
+        const normalized = {};
+        Object.entries(raw).forEach(([k, v]) => {
+          if (typeof v === 'number') normalized[k] = v;
+          else if (v && typeof v.count === 'number') normalized[k] = v.count;
+          else if (v && v.counted) normalized[k] = 1;
+        });
+        return normalized;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveNovelViewsMap(map) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.NOVEL_VIEWS_MAP, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getNovelReaderCount(novelId) {
+      const val = APP_STATE.visitor.novelCounts?.[novelId];
+      return typeof val === 'number' && val >= 0 ? val : 0;
+    }
+
+    function sanitizeCounterSlug(novelId) {
+      const slug = String(novelId || 'novel')
+        .toLowerCase()
+        .replace(/[^a-z0-9-_]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+      return slug || 'novel';
+    }
+
+    async function trackUniqueNovelView(novelId) {
+      if (!novelId) return;
+      const map = loadNovelViewsMap();
+      const alreadyCountedForNovel = (map[novelId] || 0) > 0;
+      const slug = sanitizeCounterSlug(novelId);
+      const endpoint = alreadyCountedForNovel
+        ? `${NOVEL_VISITOR_API_PREFIX}/${slug}/`
+        : `${NOVEL_VISITOR_API_PREFIX}/${slug}/up`;
+
+      // Optimistic local count so UI responds immediately
+      if (!alreadyCountedForNovel) {
+        map[novelId] = 1;
+        saveNovelViewsMap(map);
+        APP_STATE.visitor.novelCounts = map;
+        renderNovelViewBadges(novelId);
+      }
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        const resp = await fetch(endpoint, { method: 'GET', signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        if (typeof data.count === 'number') {
+          map[novelId] = Math.max(1, data.count);
+          saveNovelViewsMap(map);
+          APP_STATE.visitor.novelCounts = map;
+          APP_STATE.visitor.novelSource = 'counterapi';
+          renderNovelViewBadges(novelId);
+        }
+      } catch (err) {
+        // Keep local unique count fallback smoothly
+        APP_STATE.visitor.novelCounts = map;
+        renderNovelViewBadges(novelId);
+      }
+    }
+
+    function renderNovelViewBadges(novelId) {
+      const count = getNovelReaderCount(novelId);
+      document.querySelectorAll(`[data-novel-views="${novelId}"]`).forEach(el => {
+        el.textContent = Number(count).toLocaleString('vi-VN');
+      });
+    }
+
+    async function refreshAllNovelViewCounts(novels) {
+      if (!Array.isArray(novels) || novels.length === 0) return;
+      const map = loadNovelViewsMap();
+      APP_STATE.visitor.novelCounts = map;
+
+      await Promise.all(novels.slice(0, 12).map(async (novel) => {
+        const slug = sanitizeCounterSlug(novel.id);
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 2800);
+          const resp = await fetch(`${NOVEL_VISITOR_API_PREFIX}/${slug}/`, { method: 'GET', signal: controller.signal });
+          clearTimeout(timeoutId);
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (typeof data.count === 'number') {
+            map[novel.id] = Math.max(map[novel.id] || 0, data.count);
+            APP_STATE.visitor.novelSource = 'counterapi';
+          }
+        } catch (e) {}
+      }));
+
+      saveNovelViewsMap(map);
+      APP_STATE.visitor.novelCounts = map;
+      novels.forEach(n => renderNovelViewBadges(n.id));
+    }
+
+    function markNovelViewedByDevice(novelId) {
+      if (!novelId) return;
+      trackUniqueNovelView(novelId);
+    }
+
+    function renderVisitorCountUI() {
+      const valEl = document.getElementById('visitor-count-value');
+      if (valEl) {
+        valEl.textContent = Number(APP_STATE.visitor.count || 0).toLocaleString('vi-VN');
+      }
+      const adminValEl = document.getElementById('admin-visitor-count');
+      if (adminValEl) {
+        adminValEl.textContent = Number(APP_STATE.visitor.count || 0).toLocaleString('vi-VN');
+      }
+      const adminSourceEl = document.getElementById('admin-visitor-source');
+      if (adminSourceEl) {
+        adminSourceEl.textContent = APP_STATE.visitor.source === 'counterapi'
+          ? 'Đồng bộ trực tuyến (CounterAPI)'
+          : 'Bộ đếm cục bộ (LocalStorage fallback)';
+      }
+    }
+
+    async function initVisitorCounter() {
+      APP_STATE.visitor.deviceId = getOrCreateDeviceId();
+      APP_STATE.visitor.novelCounts = loadNovelViewsMap();
+
+      const alreadyCounted = localStorage.getItem(STORAGE_KEYS.SITE_COUNTED) === 'true';
+      let localCount = parseInt(localStorage.getItem(STORAGE_KEYS.LOCAL_VISITOR_COUNT) || '0', 10);
+      if (Number.isNaN(localCount) || localCount < 0) localCount = 0;
+
+      // Immediately show local estimate so UI never hangs
+      if (!alreadyCounted && localCount === 0) {
+        APP_STATE.visitor.count = 1;
+      } else {
+        APP_STATE.visitor.count = localCount || 1;
+      }
+      renderVisitorCountUI();
+
+      // Try CounterAPI: increment only on first visit per device, otherwise read-only
+      const endpoint = alreadyCounted ? `${VISITOR_API_BASE}/` : `${VISITOR_API_BASE}/up`;
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        const resp = await fetch(endpoint, { method: 'GET', signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        if (typeof data.count === 'number') {
+          APP_STATE.visitor.count = data.count;
+          APP_STATE.visitor.source = 'counterapi';
+          localStorage.setItem(STORAGE_KEYS.LOCAL_VISITOR_COUNT, String(data.count));
+          if (!alreadyCounted) {
+            localStorage.setItem(STORAGE_KEYS.SITE_COUNTED, 'true');
+          }
+          renderVisitorCountUI();
+          return;
+        }
+      } catch (err) {
+        // Fallback smoothly to LocalStorage when offline or blocked by CORS
+        if (!alreadyCounted) {
+          localCount = Math.max(1, localCount + 1);
+          localStorage.setItem(STORAGE_KEYS.LOCAL_VISITOR_COUNT, String(localCount));
+          localStorage.setItem(STORAGE_KEYS.SITE_COUNTED, 'true');
+        } else if (localCount === 0) {
+          localCount = 1;
+          localStorage.setItem(STORAGE_KEYS.LOCAL_VISITOR_COUNT, '1');
+        }
+        APP_STATE.visitor.count = localCount;
+        APP_STATE.visitor.source = 'local';
+        renderVisitorCountUI();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2C. LINH KHÍ SPARKLE PARTICLE ENGINE (CANVAS)
+     * ============================================================================
+     */
+    const LINH_KHI_ENGINE = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      rafId: null,
+      width: 0,
+      height: 0
+    };
+
+    function applyLinhKhiState() {
+      if (APP_STATE.linhKhiEnabled) {
+        document.body.classList.add('linh-khi-on');
+        document.body.classList.remove('linh-khi-off');
+        const label = document.getElementById('linh-khi-label');
+        const icon = document.getElementById('linh-khi-icon');
+        if (label) label.textContent = 'Linh Khí';
+        if (icon) icon.textContent = '✨';
+        startLinhKhiLoop();
+      } else {
+        document.body.classList.remove('linh-khi-on');
+        document.body.classList.add('linh-khi-off');
+        const label = document.getElementById('linh-khi-label');
+        const icon = document.getElementById('linh-khi-icon');
+        if (label) label.textContent = 'Tĩnh Lặng';
+        if (icon) icon.textContent = '✧';
+        stopLinhKhiLoop();
+      }
+    }
+
+    function toggleLinhKhi() {
+      APP_STATE.linhKhiEnabled = !APP_STATE.linhKhiEnabled;
+      localStorage.setItem(STORAGE_KEYS.LINH_KHI_ENABLED, String(APP_STATE.linhKhiEnabled));
+      applyLinhKhiState();
+      showToast(APP_STATE.linhKhiEnabled ? 'Đã khai mở linh khí lấp lánh!' : 'Đã thu liễm linh khí, chế độ đọc tĩnh lặng.', 'info');
+    }
+
+    function resizeLinhKhiCanvas() {
+      if (!LINH_KHI_ENGINE.canvas) return;
+      LINH_KHI_ENGINE.width = window.innerWidth;
+      LINH_KHI_ENGINE.height = window.innerHeight;
+      LINH_KHI_ENGINE.canvas.width = LINH_KHI_ENGINE.width;
+      LINH_KHI_ENGINE.canvas.height = LINH_KHI_ENGINE.height;
+    }
+
+    function createParticle() {
+      const isJade = Math.random() < 0.25;
+      return {
+        x: Math.random() * (LINH_KHI_ENGINE.width || window.innerWidth),
+        y: Math.random() * (LINH_KHI_ENGINE.height || window.innerHeight),
+        r: Math.random() * 2.2 + 0.7,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -(Math.random() * 0.38 + 0.12),
+        alpha: Math.random() * 0.65 + 0.2,
+        twinkleSpeed: Math.random() * 0.025 + 0.008,
+        phase: Math.random() * Math.PI * 2,
+        color: isJade ? '64, 196, 154' : '229, 195, 88'
+      };
+    }
+
+    function initLinhKhiCanvas() {
+      LINH_KHI_ENGINE.canvas = document.getElementById('linh-khi-canvas');
+      if (!LINH_KHI_ENGINE.canvas) return;
+      LINH_KHI_ENGINE.ctx = LINH_KHI_ENGINE.canvas.getContext('2d');
+      resizeLinhKhiCanvas();
+      window.addEventListener('resize', resizeLinhKhiCanvas);
+
+      const count = window.innerWidth < 640 ? 28 : 52;
+      LINH_KHI_ENGINE.particles = Array.from({ length: count }, createParticle);
+
+      if (APP_STATE.linhKhiEnabled) startLinhKhiLoop();
+    }
+
+    function drawLinhKhiFrame() {
+      const { ctx, width, height, particles } = LINH_KHI_ENGINE;
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.phase += p.twinkleSpeed;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        const currentAlpha = Math.max(0.08, p.alpha * (0.55 + 0.45 * Math.sin(p.phase)));
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.5);
+        grad.addColorStop(0, `rgba(${p.color}, ${currentAlpha})`);
+        grad.addColorStop(1, `rgba(${p.color}, 0)`);
+
+        ctx.beginPath();
+        ctx.fillStyle = grad;
+        ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      LINH_KHI_ENGINE.rafId = requestAnimationFrame(drawLinhKhiFrame);
+    }
+
+    function startLinhKhiLoop() {
+      if (LINH_KHI_ENGINE.rafId || !LINH_KHI_ENGINE.canvas) return;
+      drawLinhKhiFrame();
+    }
+
+    function stopLinhKhiLoop() {
+      if (LINH_KHI_ENGINE.rafId) {
+        cancelAnimationFrame(LINH_KHI_ENGINE.rafId);
+        LINH_KHI_ENGINE.rafId = null;
+      }
+      if (LINH_KHI_ENGINE.ctx) {
+        LINH_KHI_ENGINE.ctx.clearRect(0, 0, LINH_KHI_ENGINE.width, LINH_KHI_ENGINE.height);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2D. ANCIENT PENTATONIC MUSIC SYNTHESIZER (WEB AUDIO API - OFFLINE)
+     * ============================================================================
+     */
+    const ANCIENT_MUSIC = {
+      ctx: null,
+      masterGain: null,
+      timerId: null,
+      isPlaying: false,
+      track: 'tinh-tam',
+      volume: 0.45,
+      step: 0,
+      // Pentatonic scales (C major pentatonic & D minor pentatonic)
+      tracks: {
+        'tinh-tam': {
+          name: 'Tĩnh Tâm Khúc',
+          tempoMs: 920,
+          type: 'guzheng',
+          notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 392.00, 329.63, 293.66, 261.63, 329.63, 440.00, 392.00, 293.66, 261.63, 196.00]
+        },
+        'thuy-mac': {
+          name: 'Thủy Mặc Vân Yên',
+          tempoMs: 1250,
+          type: 'flute',
+          notes: [293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66, 220.00, 293.66, 392.00, 329.63, 293.66]
+        },
+        'nguyet-ha': {
+          name: 'Nguyệt Hạ Độc Thư',
+          tempoMs: 1050,
+          type: 'duet',
+          notes: [220.00, 261.63, 293.66, 329.63, 392.00, 329.63, 293.66, 261.63, 440.00, 392.00, 329.63, 261.63]
+        }
+      }
+    };
+
+    function ensureAudioContext() {
+      if (!ANCIENT_MUSIC.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          showToast('Trình duyệt không hỗ trợ Web Audio API.', 'error');
+          return false;
+        }
+        ANCIENT_MUSIC.ctx = new AudioCtx();
+        ANCIENT_MUSIC.masterGain = ANCIENT_MUSIC.ctx.createGain();
+        ANCIENT_MUSIC.masterGain.gain.value = ANCIENT_MUSIC.volume;
+        ANCIENT_MUSIC.masterGain.connect(ANCIENT_MUSIC.ctx.destination);
+      }
+      if (ANCIENT_MUSIC.ctx.state === 'suspended') {
+        ANCIENT_MUSIC.ctx.resume();
+      }
+      return true;
+    }
+
+    function playGuzhengNote(freq, now, duration = 2.4) {
+      const ctx = ANCIENT_MUSIC.ctx;
+      const osc = ctx.createOscillator();
+      const overtone = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      overtone.type = 'sine';
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(freq * 4, now);
+      filter.frequency.exponentialRampToValueAtTime(freq * 1.2, now + duration);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.24, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(filter);
+      overtone.connect(filter);
+      filter.connect(gain);
+      gain.connect(ANCIENT_MUSIC.masterGain);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + duration + 0.05);
+      overtone.stop(now + duration + 0.05);
+    }
+
+    function playFluteNote(freq, now, duration = 2.1) {
+      const ctx = ANCIENT_MUSIC.ctx;
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      // Gentle vibrato
+      lfo.frequency.setValueAtTime(4.5, now);
+      lfoGain.gain.setValueAtTime(3.2, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ANCIENT_MUSIC.masterGain);
+
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + duration + 0.05);
+      lfo.stop(now + duration + 0.05);
+    }
+
+    function scheduleNextMusicNote() {
+      if (!ANCIENT_MUSIC.isPlaying || !ANCIENT_MUSIC.ctx) return;
+      const trackObj = ANCIENT_MUSIC.tracks[ANCIENT_MUSIC.track] || ANCIENT_MUSIC.tracks['tinh-tam'];
+      const note = trackObj.notes[ANCIENT_MUSIC.step % trackObj.notes.length];
+      const now = ANCIENT_MUSIC.ctx.currentTime;
+
+      if (trackObj.type === 'guzheng') {
+        playGuzhengNote(note, now, 2.5);
+        if (ANCIENT_MUSIC.step % 4 === 0) playGuzhengNote(note * 0.5, now, 3.2);
+      } else if (trackObj.type === 'flute') {
+        playFluteNote(note, now, 2.4);
+      } else {
+        playGuzhengNote(note, now, 2.2);
+        if (ANCIENT_MUSIC.step % 2 === 0) playFluteNote(note * 1.5 > 600 ? note : note * 1.5, now + 0.15, 2.0);
+      }
+
+      ANCIENT_MUSIC.step += 1;
+      ANCIENT_MUSIC.timerId = setTimeout(scheduleNextMusicNote, trackObj.tempoMs);
+    }
+
+    function updateMusicUI() {
+      const fabBtn = document.getElementById('music-fab-btn');
+      const fabIcon = document.getElementById('music-fab-icon');
+      const statusText = document.getElementById('music-status-text');
+      const panelPlayBtn = document.getElementById('music-panel-play-btn');
+
+      if (ANCIENT_MUSIC.isPlaying) {
+        fabBtn?.classList.add('music-pulse', 'border-gold-400', 'text-gold-300');
+        if (fabIcon) fabIcon.textContent = '♫';
+        if (statusText) statusText.textContent = 'Đang phát';
+        if (panelPlayBtn) panelPlayBtn.textContent = '❚❚ Tạm Dừng Nhạc';
+      } else {
+        fabBtn?.classList.remove('music-pulse', 'border-gold-400', 'text-gold-300');
+        if (fabIcon) fabIcon.textContent = '♪';
+        if (statusText) statusText.textContent = 'Nhạc';
+        if (panelPlayBtn) panelPlayBtn.textContent = '▶ Khai Nhạc Cổ Phong';
+      }
+    }
+
+    function toggleAncientMusic() {
+      if (ANCIENT_MUSIC.isPlaying) {
+        ANCIENT_MUSIC.isPlaying = false;
+        if (ANCIENT_MUSIC.timerId) {
+          clearTimeout(ANCIENT_MUSIC.timerId);
+          ANCIENT_MUSIC.timerId = null;
+        }
+        updateMusicUI();
+        return;
+      }
+
+      if (!ensureAudioContext()) return;
+      ANCIENT_MUSIC.isPlaying = true;
+      updateMusicUI();
+      scheduleNextMusicNote();
+      const trackName = ANCIENT_MUSIC.tracks[ANCIENT_MUSIC.track]?.name || 'Tĩnh Tâm Khúc';
+      showToast(`Đang phát: ${trackName}`, 'success');
+    }
+
+    function toggleMusicPanel() {
+      const panel = document.getElementById('music-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+    }
+
+    function changeMusicTrack(trackKey) {
+      ANCIENT_MUSIC.track = trackKey;
+      ANCIENT_MUSIC.step = 0;
+      if (ANCIENT_MUSIC.isPlaying) {
+        clearTimeout(ANCIENT_MUSIC.timerId);
+        scheduleNextMusicNote();
+        showToast(`Đã chuyển khúc: ${ANCIENT_MUSIC.tracks[trackKey]?.name || ''}`, 'info');
+      }
+    }
+
+    function changeMusicVolume(val) {
+      const pct = Math.max(0, Math.min(100, Number(val)));
+      ANCIENT_MUSIC.volume = pct / 100;
+      if (ANCIENT_MUSIC.masterGain) {
+        ANCIENT_MUSIC.masterGain.gain.value = ANCIENT_MUSIC.volume;
+      }
+      const label = document.getElementById('music-volume-label');
+      if (label) label.textContent = `${pct}%`;
     }
 
     function saveDraftToLocalStorage() {
@@ -747,6 +1440,7 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
     function openNovelDetail(novelId) {
       const novel = APP_STATE.library.find(n => n.id === novelId);
       if (!novel) return;
+      markNovelViewedByDevice(novelId);
       // Default expand first Chương and its Phầns for easy browsing
       if (novel.chuongs && novel.chuongs.length > 0) {
         APP_STATE.expandedNodes[novel.chuongs[0].id] = true;
@@ -961,7 +1655,8 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
                         <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between gap-2">
                           <div class="text-xs text-gray-400">
                             <span class="text-gold-400 font-semibold">${stats.chuongCount}</span> Chương •
-                            <span class="text-gold-400 font-semibold">${stats.tapCount}</span> Tập
+                            <span class="text-gold-400 font-semibold">${stats.tapCount}</span> Tập •
+                            <span class="text-gold-300 font-medium">👁 <span data-novel-views="${novel.id}">${getNovelReaderCount(novel.id).toLocaleString('vi-VN')}</span></span>
                           </div>
 
                           <button onclick="openNovelDetail('${novel.id}')"
@@ -1065,6 +1760,7 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
                     <span>Tác giả: <strong class="text-gray-200">${escapeHtml(novel.author || 'Ẩn Danh')}</strong></span>
                     <span>Quy mô: <strong class="text-gold-400">${stats.chuongCount}</strong> Chương / <strong class="text-gold-400">${stats.phanCount}</strong> Phần / <strong class="text-gold-400">${stats.tapCount}</strong> Tập</span>
                     <span>Tổng số chữ: <strong class="text-gray-200">${stats.totalWords.toLocaleString('vi-VN')}</strong> chữ</span>
+                    <span>Độc giả: <strong class="text-gold-400">👁 <span data-novel-views="${novel.id}">${getNovelReaderCount(novel.id).toLocaleString('vi-VN')}</span></strong> máy</span>
                   </div>
 
                   <div class="mt-4 p-4 rounded-xl bg-ink-900/80 border border-gold-500/15 text-sm text-gray-300 leading-relaxed">
@@ -1546,59 +2242,45 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
           <!-- GitHub Status Feedback Banner (Populated dynamically on publish) -->
           <div id="github-status-box" class="hidden rounded-xl p-4 border text-sm"></div>
 
-          <!-- GitHub Configuration Accordion / Card -->
-          <section class="bg-ink-800/90 gold-border rounded-2xl p-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div class="flex items-center gap-2">
-                <span class="text-gold-500">⚙</span>
-                <h3 class="font-display text-base font-bold text-gold-400">Cấu Hình Kho Lưu Trữ GitHub (Tự Động Lưu Vào Trình Duyệt)</h3>
+          <!-- Visitor Statistics Card inside Phòng Luyện Đan -->
+          <section class="bg-ink-800/90 gold-border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/50 flex items-center justify-center text-xl text-gold-400 seal-sparkle">
+                👁
               </div>
-              <span class="text-xs text-gray-400">Đích xuất bản: <code class="text-gold-300 bg-ink-900 px-1.5 py-0.5 rounded">truyen.js</code></span>
+              <div>
+                <h3 class="font-display text-base font-bold text-gold-400">Thống Kê Độc Giả Ghé Thăm (Theo Thiết Bị)</h3>
+                <p class="text-xs text-gray-400 mt-0.5">
+                  Nguồn: <span id="admin-visitor-source" class="text-gold-300 font-medium">${APP_STATE.visitor.source === 'counterapi' ? 'Đồng bộ trực tuyến (CounterAPI)' : 'Bộ đếm cục bộ (LocalStorage fallback)'}</span>
+                  • Mã thiết bị: <code class="text-gray-300 bg-ink-900 px-1.5 py-0.5 rounded">${escapeHtml(APP_STATE.visitor.deviceId || 'N/A')}</code>
+                </p>
+              </div>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              <div>
-                <label class="block text-xs text-gray-400 mb-1">GitHub Username (Owner) *</label>
-                <input type="text"
-                       value="${escapeHtml(ghConfig.owner)}"
-                       oninput="saveGitHubConfigField('owner', this.value)"
-                       placeholder="vd: daonhan-tienhiep"
-                       class="w-full px-3 py-2 rounded-lg bg-ink-900 border border-gold-500/30 focus:border-gold-500 text-sm text-gray-100 focus:outline-none" />
-              </div>
-
-              <div>
-                <label class="block text-xs text-gray-400 mb-1">Tên Repository *</label>
-                <input type="text"
-                       value="${escapeHtml(ghConfig.repo)}"
-                       oninput="saveGitHubConfigField('repo', this.value)"
-                       placeholder="vd: tang-kinh-cac"
-                       class="w-full px-3 py-2 rounded-lg bg-ink-900 border border-gold-500/30 focus:border-gold-500 text-sm text-gray-100 focus:outline-none" />
-              </div>
-
-              <div>
-                <label class="block text-xs text-gray-400 mb-1">Nhánh (Branch)</label>
-                <input type="text"
-                       value="${escapeHtml(ghConfig.branch || 'main')}"
-                       oninput="saveGitHubConfigField('branch', this.value)"
-                       placeholder="main"
-                       class="w-full px-3 py-2 rounded-lg bg-ink-900 border border-gold-500/30 focus:border-gold-500 text-sm text-gray-100 focus:outline-none" />
-              </div>
-
-              <div>
-                <label class="block text-xs text-gray-400 mb-1">Personal Access Token (Classic) *</label>
-                <div class="relative">
-                  <input type="password"
-                         id="gh-token-input"
-                         value="${escapeHtml(ghConfig.token)}"
-                         oninput="saveGitHubConfigField('token', this.value)"
-                         placeholder="ghp_xxxxxxxxxxxx"
-                         class="w-full pl-3 pr-10 py-2 rounded-lg bg-ink-900 border border-gold-500/30 focus:border-gold-500 text-sm text-gray-100 focus:outline-none" />
-                  <button type="button" onclick="toggleTokenVisibility()"
-                          class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-gray-400 hover:text-gold-400 text-xs">
-                    👁
-                  </button>
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <div class="text-[11px] uppercase tracking-wider text-gray-400">Tổng Lượt Xem</div>
+                <div id="admin-visitor-count" class="font-mono text-2xl font-bold text-gold-400">
+                  ${Number(APP_STATE.visitor.count || 0).toLocaleString('vi-VN')}
                 </div>
               </div>
+            </div>
+          </section>
+
+          <!-- Per-Novel Unique Reader Breakdown -->
+          <section class="bg-ink-800/90 gold-border rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-sm font-bold text-gold-400">Độc Giả Đã Truy Cập Từng Bộ Truyện (Mỗi Máy = 1 Lượt)</h3>
+              <span class="text-[11px] text-gray-400">${APP_STATE.library.length} bộ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${APP_STATE.library.map(n => `
+                <div class="px-3.5 py-2.5 rounded-xl bg-ink-900/80 border border-gold-500/20 flex items-center justify-between gap-2">
+                  <span class="text-xs sm:text-sm text-gray-200 truncate">${escapeHtml(n.title)}</span>
+                  <span class="shrink-0 text-xs font-mono text-gold-300 bg-gold-500/10 border border-gold-500/25 px-2 py-0.5 rounded-full">
+                    👁 <span data-novel-views="${n.id}">${getNovelReaderCount(n.id).toLocaleString('vi-VN')}</span>
+                  </span>
+                </div>
+              `).join('')}
             </div>
           </section>
 
@@ -2384,10 +3066,12 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
           break;
         case 'admin':
           mainEl.innerHTML = renderAdminView();
+          refreshAllNovelViewCounts(APP_STATE.library);
           break;
         case 'home':
         default:
           mainEl.innerHTML = renderHomeView();
+          refreshAllNovelViewCounts(APP_STATE.library);
           break;
       }
     }
@@ -2414,6 +3098,7 @@ Thế nhưng, không một ai biết rằng mỗi lần cây chổi tre quét qu
     // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
       initLibraryData();
+      initLinhKhiCanvas();
       renderApp();
     });
   </script>
